@@ -6,10 +6,10 @@ const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 assert(["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname), "Use a local production server");
 assert.equal(origin.protocol, "http:", "Use the local HTTP production server");
 
-function request(path, host, method = "GET") {
+function request(path, host, method = "GET", headers = {}) {
   return new Promise((resolve, reject) => {
     // Node's fetch may replace Host; the HTTP client keeps the explicit host under test.
-    const req = httpRequest(new URL(path, origin), { method, headers: { host } }, (res) => {
+    const req = httpRequest(new URL(path, origin), { method, headers: { ...headers, host } }, (res) => {
       let text = "";
       res.setEncoding("utf8");
       res.on("data", (chunk) => { text += chunk; });
@@ -64,18 +64,44 @@ for (const method of ["POST", "PUT", "DELETE"]) {
   assert.equal(r.location, undefined);
   checked++;
 }
-for (const host of ["www.jobbridge.app", "www.workfa.re"]) {
+for (const host of ["www.jobbridge.app", "workfa.re", "www.workfa.re"]) {
   for (const path of ["/", "/kontakt?ref=qr&tag=1&tag=2", "/einblicke/a%2Fb?value=a%2Bb", "/robots.txt", "/sitemap.xml", "/og-image.png"]) {
-    const r = await request(path, host);
-    assert.equal(r.status, 307, host + path);
-    assert.equal(r.location, new URL(path, site).href);
+    for (const method of ["GET", "HEAD"]) {
+      const r = await request(path, host, method);
+      assert.equal(r.status, host === "www.jobbridge.app" ? 307 : 308, host + path);
+      assert.equal(r.location, new URL(path, site).href);
+      assert.match(r.headers["cache-control"], /no-store/);
+      assert.equal(r.headers["set-cookie"], undefined);
+      checked++;
+    }
+  }
+  for (const method of ["POST", "PUT"]) {
+    assert.equal((await request("/kontakt", host, method)).location, undefined);
     checked++;
   }
-  assert.equal((await request("/kontakt", host, "POST")).location, undefined);
-  checked++;
 }
-// The old apex must not redirect back to a potentially cached permanent redirect.
-for (const host of ["jobbridge.app", "workfa.re", "localhost", "my.jobbridge.app", "app.jobbridge.app", "jobbridXge", "jobbrid.ge.example.org"]) {
+for (const host of ["workfa.re", "www.workfa.re"]) {
+  for (const path of ["/", "/kontakt?ref=qr&tag=a%2Bb&tag=2"]) {
+    const nav = { "sec-fetch-mode": "navigate" };
+    const first = await request(path, host, "GET", nav);
+    assert.equal(first.status, 308);
+    assert.equal(first.location, site + path);
+    const flag = first.headers["set-cookie"]?.[0];
+    assert.match(flag, /^__Host-jb-move=1;/);
+    assert.match(flag, /Max-Age=5;/);
+    assert.match(flag, /Secure/);
+    assert.match(flag, /HttpOnly/);
+    const retry = await request(path, host, "GET", { ...nav, cookie: flag.split(";")[0] });
+    assert.equal(retry.status, 307);
+    assert.equal(retry.location, site + path + (path.includes("?") ? "&" : "?") + "_jb_move=1");
+    assert.match(retry.headers["set-cookie"][0], /Max-Age=0/);
+    const final = await request(retry.location.slice(site.length), "jobbridge.app");
+    assert.equal(final.status, 200);
+    assert.equal(final.location, undefined);
+    checked++;
+  }
+}
+for (const host of ["jobbridge.app", "localhost", "my.jobbridge.app", "app.jobbridge.app", "app.workfa.re", "jobbridXge", "jobbrid.ge.example.org", "workfa.re.example.org"]) {
   const r = await request("/", host);
   assert.equal(r.status, 200, host);
   assert.equal(r.location, undefined);

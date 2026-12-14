@@ -36,14 +36,32 @@ export function proxy(request: NextRequest) {
     const host = request.headers.get("host")?.toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
     if (host === shortDomain || host === `www.${shortDomain}`) return shortLink(request);
 
-    // Keep workfa.re serving the same content while browsers still cache the former
-    // permanent jobbridge.app → workfa.re redirect. Never forward a POST to a new host.
-    if ((host === "www.jobbridge.app" || host === "www.workfa.re")
-        && (request.method === "GET" || request.method === "HEAD")) {
-        const destination = new URL(websiteOrigin);
-        destination.pathname = request.nextUrl.pathname;
-        destination.search = request.nextUrl.search;
-        return NextResponse.redirect(destination, { status: 307, headers: { "Cache-Control": "no-store" } });
+    const legacy = host === "workfa.re" || host === "www.workfa.re";
+    if ((!legacy && host !== "www.jobbridge.app")
+        || (request.method !== "GET" && request.method !== "HEAD")) {
+        return NextResponse.next();
     }
-    return NextResponse.next();
+
+    const destination = new URL(websiteOrigin);
+    destination.pathname = request.nextUrl.pathname;
+    destination.search = request.nextUrl.search;
+
+    // A cached 308 from jobbridge.app back to workfa.re can bounce a browser
+    // straight back here. On a quick return, use a fresh URL for that page.
+    // The short-lived flag is host-only and contains no user or URL data.
+    const flag = "__Host-jb-move";
+    const navigation = legacy && request.method === "GET" && request.headers.get("sec-fetch-mode") === "navigate";
+    const retry = navigation && request.cookies.get(flag)?.value === "1";
+    if (retry) destination.search += (destination.search ? "&" : "?") + "_jb_move=1";
+
+    const response = NextResponse.redirect(destination, {
+        status: legacy && !retry ? 308 : 307,
+        headers: { "Cache-Control": "private, no-store" },
+    });
+    if (navigation) {
+        response.cookies.set(flag, "1", {
+            path: "/", maxAge: retry ? 0 : 5, secure: true, httpOnly: true, sameSite: "lax",
+        });
+    }
+    return response;
 }
