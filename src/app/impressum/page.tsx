@@ -11,7 +11,7 @@ const platformImprintUrl = `${siteConfig.appUrl}/legal/impressum`;
 export const metadata: Metadata = {
     title: "Impressum",
     description:
-        "Impressum und Anbieterkennzeichnung für workfa.re: verantwortliche Angaben, Kontakt und Abgrenzung zur Plattform.",
+        "Impressum und Anbieterkennzeichnung für jobbridge.app: verantwortliche Angaben, Kontakt und Abgrenzung zur Plattform.",
     robots: {
         index: true,
         follow: true,
@@ -39,7 +39,7 @@ export default function ImpressumPage() {
     return (
         <LegalPageLayout
             title="Impressum"
-            description="Anbieterkennzeichnung und Kontakt für workfa.re."
+            description="Anbieterkennzeichnung und Kontakt für jobbridge.app."
             updatedAt={updatedAt}
         >
             <LegalSection title="Anbieter">
@@ -120,7 +120,7 @@ export default function ImpressumPage() {
 
             <LegalSection title="Abgrenzung zur Plattform">
                 <p>
-                    Dieses Impressum gilt für die Landingpage <strong className="text-white">workfa.re</strong>.
+                    Dieses Impressum gilt für die Landingpage <strong className="text-white">jobbridge.app</strong>.
                     Die Plattform unter{" "}
                     <a href={siteConfig.appUrl} className="text-blue-200 transition-colors hover:text-white">
                         {new URL(siteConfig.appUrl).host}

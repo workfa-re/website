@@ -13,7 +13,7 @@ function request(path, host, method = "GET") {
       let text = "";
       res.setEncoding("utf8");
       res.on("data", (chunk) => { text += chunk; });
-      res.on("end", () => resolve({ status: res.statusCode, location: res.headers.location, text }));
+      res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, location: res.headers.location, text }));
       res.on("error", reject);
     });
     req.setTimeout(15000, () => req.destroy(new Error(`Timeout: ${host}${path}`)));
@@ -23,55 +23,94 @@ function request(path, host, method = "GET") {
 }
 
 let checked = 0;
-const paths = [
-  "/",
-  "/kontakt?utm_source=old-domain&tag=one&tag=two",
-  "/team/tobias-rohm",
-  "/einblicke/a%2Fb?value=a%2Bb&next=https%3A%2F%2Fexample.com",
-  "/sitemap.xml",
-  "/robots.txt",
-  "/og-image.png",
-];
+const site = "https://jobbridge.app";
+const app = "https://my.jobbridge.app";
+const routes = new Map([
+  ["/", site + "/"], ["/app", site + "/#how-it-works"], ["/my", app + "/"],
+  ["/login", app + "/?authMode=signin"], ["/anmelden", app + "/?authMode=signin"],
+  ["/start", app + "/?authMode=signup"], ["/eltern", site + "/#fuer-wen"],
+  ["/jobs", app + "/app-home/jobs"], ["/anbieten", app + "/app-home/offers/new"],
+  ["/kosten", app + "/legal/mitgliedschaft"], ["/hilfe", site + "/sicherheit#hilfe"],
+  ["/presse", site + "/einblicke"], ["/wissen", site + "/einblicke"],
+  ["/team", site + "/einblicke/ueber-uns"],
+  ...["schule", "schulen", "wechsel", "konto-loeschen"].map(name => ["/" + name, site + "/kontakt"]),
+  ...["kontakt", "sicherheit", "plattform", "datenschutz", "impressum"].map(name => ["/" + name, site + "/" + name]),
+]);
+for (const [slug, target] of routes) {
+  for (const host of ["jobbrid.ge", "www.jobbrid.ge"]) {
+    for (const method of ["GET", "HEAD"]) {
+      const path = (method === "HEAD" && slug !== "/" ? slug.toUpperCase() + "/" : slug)
+        + "?url=https%3A%2F%2Fexample.org&token=discard&next=external";
+      const r = await request(path, host, method);
+      assert.equal(r.status, 307, host + path);
+      assert.equal(r.location, target.startsWith(app + "/") ? target + "#start" : target, "exact target with no forwarded query");
+      assert.match(r.headers["cache-control"], /no-store/);
+      assert.equal(r.headers["referrer-policy"], "no-referrer");
+      checked++;
+    }
+  }
+}
 
-for (const host of ["jobbridge.app", "www.jobbridge.app", "www.workfa.re"]) {
-  for (const path of paths) {
-    const response = await request(path, host);
-    assert.equal(response.status, 308, `${host}${path}: permanent redirect`);
-    const location = new URL(response.location);
-    const expected = new URL(path, "https://workfa.re");
-    assert.equal(location.origin, expected.origin, `${host}${path}: fixed HTTPS destination`);
-    assert.equal(location.pathname, expected.pathname, `${host}${path}: preserve path`);
-    assert.deepEqual([...location.searchParams], [...expected.searchParams], `${host}${path}: preserve query`);
+for (const path of ["/unbekannt", "/brand/workfare-logo.png", "/private/code", "/toString", "/constructor", "/auth/callback", "/_next/image", "/%2Fexample.org"]) {
+  const r = await request(path, "jobbrid.ge");
+  assert.equal(r.status, 404, path);
+  assert.equal(r.location, undefined);
+  assert.match(r.text, /Kurzlink ist unbekannt/);
+  checked++;
+}
+for (const method of ["POST", "PUT", "DELETE"]) {
+  const r = await request("/app", "jobbrid.ge", method);
+  assert.equal(r.status, 405, method);
+  assert.equal(r.location, undefined);
+  checked++;
+}
+for (const host of ["www.jobbridge.app", "www.workfa.re"]) {
+  for (const path of ["/", "/kontakt?ref=qr&tag=1&tag=2", "/einblicke/a%2Fb?value=a%2Bb", "/robots.txt", "/sitemap.xml", "/og-image.png"]) {
+    const r = await request(path, host);
+    assert.equal(r.status, 307, host + path);
+    assert.equal(r.location, new URL(path, site).href);
     checked++;
   }
-}
-
-for (const host of ["workfa.re", "localhost", "app.jobbridge.app", "jobbridgeXapp", "jobbridge.app.example.com"]) {
-  const response = await request("/", host);
-  assert.equal(response.status, 200, `${host}: must not match website aliases`);
-  assert.equal(response.location, undefined, `${host}: no redirect loop or broad host match`);
-  const html = response.text;
-  assert.match(html, /rel="canonical" href="https:\/\/workfa\.re\/?"/, `${host}: canonical domain`);
+  assert.equal((await request("/kontakt", host, "POST")).location, undefined);
   checked++;
 }
-
-const post = await request("/kontakt?source=legacy", "jobbridge.app", "POST");
-assert.equal(post.status, 308, "POST: use a method-preserving permanent redirect");
-assert.equal(post.location, "https://workfa.re/kontakt?source=legacy");
-checked++;
-
-for (const path of ["/robots.txt", "/sitemap.xml", "/news-sitemap.xml", "/feed.xml"]) {
-  const response = await request(path, "workfa.re");
-  assert.equal(response.status, 200, `${path}: available`);
-  const content = response.text;
-  // The news sitemap is legitimately empty when no article was published in the last two days.
-  if (path !== "/news-sitemap.xml" || content.includes("<url>")) {
-    assert(content.includes("https://workfa.re"), `${path}: uses the new website domain`);
-  } else {
-    assert.match(content, /<urlset\b/, "Empty news sitemap remains valid XML");
+// The old apex must not redirect back to a potentially cached permanent redirect.
+for (const host of ["jobbridge.app", "workfa.re", "localhost", "my.jobbridge.app", "app.jobbridge.app", "jobbridXge", "jobbrid.ge.example.org"]) {
+  const r = await request("/", host);
+  assert.equal(r.status, 200, host);
+  assert.equal(r.location, undefined);
+  assert.match(r.text, /rel="canonical" href="https:\/\/jobbridge\.app\/?"/);
+  checked++;
+}
+for (const path of ["/robots.txt", "/sitemap.xml", "/news-sitemap.xml", "/feed.xml", "/manifest.webmanifest"]) {
+  const { status, text } = await request(path, "jobbridge.app");
+  assert.equal(status, 200, path);
+  if (path === "/manifest.webmanifest") {
+    assert.equal(JSON.parse(text).start_url, "/");
+  } else if (path !== "/news-sitemap.xml" || text.includes("<url>")) {
+    assert(text.includes(site), path);
+  } else assert.match(text, /<urlset\b/);
+  assert(!/https?:\/\/(?:www\.)?workfa\.re(?:[\/\s<"]|$)/i.test(text), path);
+  checked++;
+}
+const sitemap = (await request("/sitemap.xml", "jobbridge.app")).text;
+const pages = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+for (const dest of routes.values()) {
+  const url = new URL(dest);
+  if (url.origin === site) assert(pages.has(url.pathname), "unlisted short link target " + dest);
+}
+for (const path of pages) {
+  const { status, text } = await request(path, "jobbridge.app");
+  assert.equal(status, 200, path);
+  const canonical = text.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(new URL(canonical).href, new URL(path, site).href, path);
+  assert(!text.includes("https://app.workfa.re"), path);
+  for (const dest of routes.values()) {
+    const url = new URL(dest);
+    if (url.origin === site && url.pathname === path && url.hash) {
+      assert(text.includes(`id="${url.hash.slice(1)}"`), "missing short link anchor " + dest);
+    }
   }
-  assert(!/https?:\/\/(?:www\.)?jobbridge\.app(?:[\/\s<"]|$)/i.test(content), `${path}: no old website URLs`);
   checked++;
 }
-
-console.log(`Domain checks passed: ${checked} redirect, host, canonical and discovery checks.`);
+console.log(`Domain checks passed: ${checked} checks including ${routes.size} short paths and ${pages.size} sitemap pages.`);

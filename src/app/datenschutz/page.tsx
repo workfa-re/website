@@ -11,7 +11,7 @@ const platformPrivacyUrl = `${siteConfig.appUrl}/legal/datenschutz`;
 export const metadata: Metadata = {
     title: "Datenschutz",
     description:
-        `Datenschutzhinweise für workfa.re: welche Daten auf der ${siteConfig.name}-Landingpage entstehen, wofür sie genutzt werden und welche Rechte bestehen.`,
+        `Datenschutzhinweise für jobbridge.app: welche Daten auf der ${siteConfig.name}-Landingpage entstehen, wofür sie genutzt werden und welche Rechte bestehen.`,
     robots: {
         index: true,
         follow: true,
@@ -59,7 +59,7 @@ export default function DatenschutzPage() {
         >
             <LegalSection title="Geltungsbereich">
                 <p>
-                    Diese Datenschutzhinweise gelten für die Website <strong className="text-white">workfa.re</strong>.
+                    Diese Datenschutzhinweise gelten für die Website <strong className="text-white">jobbridge.app</strong>.
                     Die Plattform unter{" "}
                     <a href={siteConfig.appUrl} className="text-blue-200 transition-colors hover:text-white">
                         {new URL(siteConfig.appUrl).host}

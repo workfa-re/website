@@ -48,15 +48,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Keep development from adding generated instruction files to the source tree.
   agentRules: false,
-  async redirects() {
-    // Match only public website aliases; application and internal hosts keep their own routing.
-    return ["jobbridge.app", "www.jobbridge.app", "www.workfa.re"].map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
-      destination: "https://workfa.re/:path*",
-      permanent: true,
-    }));
-  },
+  // The domain proxy also handles short links with a final slash.
+  skipTrailingSlashRedirect: true,
   async headers() {
     return [
       {

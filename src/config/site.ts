@@ -1,7 +1,9 @@
+import { appOrigin, websiteOrigin } from "./domains";
+
 export const siteConfig = {
     name: "Workfare",
-    url: "https://workfa.re",
-    appUrl: "https://app.workfa.re",
+    url: websiteOrigin,
+    appUrl: appOrigin,
     contactEmail: "kontakt@workfare.team",
     supportEmail: "support@workfare.team",
     privacyEmail: "datenschutz@workfare.team",

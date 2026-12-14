@@ -26,7 +26,7 @@ export function LegalPageLayout({
                     </h1>
                     <p className="mt-4 text-pretty text-base leading-7">{description}</p>
                     <p className="mt-4 text-sm leading-6 text-slate-400">
-                        Stand: {updatedAt} · gilt für workfa.re
+                        Stand: {updatedAt} · gilt für jobbridge.app
                     </p>
                 </div>
 
