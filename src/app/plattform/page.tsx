@@ -1,36 +1,38 @@
-import { socialPreview } from "@/config/brand";
-import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
-import { placeholderPages, siteConfig } from "@/config/site";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { appLinks } from "@/config/site";
+import { categories, type Category } from "@/content/jobs";
+import { JobCategory } from "@/components/JobCategory";
+import { pageMeta } from "@/lib/page-meta";
 
-const page = placeholderPages.plattform;
-
-export const metadata: Metadata = {
-    title: page.navLabel,
-    description: page.metaDescription,
-    alternates: {
-        canonical: page.path,
-    },
-    openGraph: {
-        title: `${page.navLabel} | ${siteConfig.name}`,
-        description: page.metaDescription,
-        url: page.path,
-        images: [socialPreview],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: `${page.navLabel} | ${siteConfig.name}`,
-        description: page.metaDescription,
-        images: [socialPreview.url],
-    },
-};
+export const metadata = pageMeta("/plattform", "So funktioniert JobBridge",
+    "Wie du einen Job in deiner Nähe findest oder selbst einen Job anbietest. Entdecke die neun Kategorien von Gartenarbeit bis Nachhilfe.");
 
 export default function PlattformPage() {
-    return (
-        <PlaceholderPage
-            eyebrow={page.eyebrow}
-            title={page.title}
-            description={page.description}
-        />
-    );
+    return <div className="wrap page platform">
+        <h1 id="start">So funktioniert JobBridge</h1>
+        <div className="roles">
+            <section id="job-finden" tabIndex={-1} aria-labelledby="job-suchen">
+                <Image src="/illustrations/jobsuche.svg" width={170} height={130} alt="" unoptimized />
+                <h2 id="job-suchen">Ich suche einen Job</h2>
+                <p>Mit 14 bis 20 Jahren kannst du dich auf Jobs in deiner Nähe bewerben. Unter 18 brauchst du die <Link href="/eltern">Zustimmung deiner Eltern</Link>.</p>
+                <a className="glass-button" href={appLinks.jobs}>Zur Jobsuche <ArrowUpRight size={18} aria-hidden="true"/></a>
+            </section>
+            <section id="job-anbieten" tabIndex={-1} aria-labelledby="job-angebot">
+                <Image src="/illustrations/jobangebot.svg" width={170} height={130} alt="" unoptimized />
+                <h2 id="job-angebot">Ich biete einen Job an</h2>
+                <p>Ab 18 kannst du privat, für einen Verein oder ein Unternehmen einen Job einstellen. Beschreibe die Aufgabe, die Dauer und die Bezahlung.</p>
+                <a className="glass-button" href={appLinks.offer}>Job einstellen <ArrowUpRight size={18} aria-hidden="true"/></a>
+            </section>
+        </div>
+        <section className="catalog" id="kategorien" aria-labelledby="aufgaben">
+            <span id="beispiele" aria-hidden="true" className="old-target" />
+            <h2 id="aufgaben">Was könntest du übernehmen?</h2>
+            <p className="lead">In diesen neun Kategorien findest du Jobs in deiner Nähe.</p>
+            <ul className="category-list">
+                {(Object.keys(categories) as Category[]).map(id => <JobCategory key={id} category={id} />)}
+            </ul>
+        </section>
+    </div>;
 }

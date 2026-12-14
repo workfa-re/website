@@ -1,30 +1,38 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type KeyboardEvent, type MouseEvent, useEffect, useId, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { mainNavItems, menuMetaLinks, siteConfig } from "@/config/site";
+import { mainNavItems, siteConfig } from "@/config/site";
+import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const MENU_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export function sectionState(pathname: string, href: string) {
+    if (pathname === href) return "page";
+    if (pathname.startsWith(href + "/") || (href === "/einblicke" && pathname.startsWith("/team/"))) return "location";
+    return undefined;
+}
+
 type MenuPhase = "closed" | "open" | "closing";
 
 function MenuWord({ label, active, reducedMotion }: { label: string; active: boolean; reducedMotion: boolean }) {
     return (
-        <span className="relative block h-[1em] overflow-hidden pb-[0.055em]">
+        <span className="menu-word relative block h-[1.14em] overflow-hidden">
             <motion.span
-                className="block will-change-transform"
+                className="block"
                 animate={{ y: active && !reducedMotion ? "-100%" : "0%" }}
-                transition={{ duration: reducedMotion ? 0 : 0.72, ease: MENU_EASE }}
+                transition={{ duration: reducedMotion ? 0 : 0.42, ease: MENU_EASE }}
             >
                 {label}
             </motion.span>
             <motion.span
                 aria-hidden
-                className="absolute inset-x-0 top-full block text-white will-change-transform"
+                className="absolute inset-x-0 top-full block"
                 animate={{ y: active && !reducedMotion ? "-100%" : "0%" }}
-                transition={{ duration: reducedMotion ? 0 : 0.72, ease: MENU_EASE }}
+                transition={{ duration: reducedMotion ? 0 : 0.42, ease: MENU_EASE }}
             >
                 {label}
             </motion.span>
@@ -41,7 +49,7 @@ function MenuItem({
 }: {
     item: (typeof mainNavItems)[number];
     index: number;
-    isCurrent: boolean;
+    isCurrent: ReturnType<typeof sectionState>;
     reducedMotion: boolean;
     onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
@@ -51,21 +59,18 @@ function MenuItem({
         <motion.a
             href={item.href}
             aria-label={item.label}
-            aria-current={isCurrent ? "page" : undefined}
+            aria-current={isCurrent}
             onClick={(event) => onNavigate(event, item.href)}
             onHoverStart={() => setActive(!isCurrent)}
             onHoverEnd={() => setActive(false)}
             onFocus={() => setActive(!isCurrent)}
             onBlur={() => setActive(false)}
-            className={`hero-menu-link rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80 ${
-                isCurrent ? "text-white/34" : "text-white/96 hover:text-white focus-visible:text-white"
-            }`}
-            style={{ fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" }}
-            initial={reducedMotion ? false : { opacity: 0, y: 34 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="hero-menu-link rounded-lg"
+            initial={reducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{
-                duration: reducedMotion ? 0 : 0.78,
-                delay: reducedMotion ? 0 : 0.18 + index * 0.055,
+                duration: reducedMotion ? 0 : 0.42,
+                delay: reducedMotion ? 0 : .08 + index * .045,
                 ease: EASE,
             }}
         >
@@ -82,7 +87,7 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
     const dialogId = useId();
     const pathname = usePathname() ?? "/";
     const router = useRouter();
-    const reducedMotion = useReducedMotion() ?? false;
+    const reducedMotion = useReducedMotionPreference();
     const isPresented = phase !== "closed";
 
     useEffect(() => {
@@ -110,7 +115,7 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
         pendingHrefRef.current = null;
         if (!href) return;
 
-        if (href.startsWith("/") && !href.startsWith("//")) {
+        if (href.startsWith("/") && !href.startsWith("//") && !href.includes("#") && href !== window.location.pathname) {
             router.push(href);
         } else {
             window.location.assign(href);
@@ -138,8 +143,12 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
         }
 
         event.preventDefault();
-        pendingHrefRef.current = href === pathname ? null : href;
-        closeMenu();
+        const currentPage = href === pathname && !window.location.hash;
+        pendingHrefRef.current = currentPage ? null : href;
+        if (currentPage) window.scrollTo({ top: 0 });
+        // A selected link must still navigate if the opening animation was interrupted.
+        dialogRef.current?.close();
+        setPhase("closed");
     }
 
     function keepFocusInMenu(event: KeyboardEvent<HTMLDialogElement>) {
@@ -179,12 +188,11 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                 ref={dialogRef}
                 id={dialogId}
                 aria-label="Navigation"
+                data-lenis-prevent=""
                 className="site-menu-dialog"
                 initial={false}
-                animate={phase === "open"
-                    ? { y: 0, opacity: 1 }
-                    : { y: reducedMotion ? 0 : "-100%", opacity: reducedMotion ? 0 : 1 }}
-                transition={{ duration: reducedMotion ? 0 : 0.72, ease: EASE }}
+                animate={{ opacity: phase === "open" ? 1 : 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.2, ease: EASE }}
                 onAnimationComplete={finishClosing}
                 onCancel={(event) => {
                     event.preventDefault();
@@ -197,9 +205,15 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                 onKeyDown={keepFocusInMenu}
             >
                 {isPresented ? (
-                    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#050505] text-white">
-                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_58%_32%,rgba(59,130,246,0.11),transparent_34%),radial-gradient(circle_at_22%_86%,rgba(14,165,233,0.08),transparent_26%)]" />
-                        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.025),transparent_28%,rgba(255,255,255,0.018))]" />
+                    <div className="menu-sheet">
+                        <motion.div aria-hidden="true" className="menu-glass"
+                            initial={reducedMotion ? false : { y: "-100%" }}
+                            animate={{ y: "0%" }}
+                            transition={{ duration: reducedMotion ? 0 : .55, ease: EASE }} />
+                        <Link className="wordmark menu-home" href="/" aria-label="JobBridge Startseite"
+                            onClick={event => handleNavigation(event, "/")}>
+                            <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span>{siteConfig.name}
+                        </Link>
 
                         <motion.button
                             type="button"
@@ -230,7 +244,7 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                                         key={item.href}
                                         item={item}
                                         index={index}
-                                        isCurrent={item.href === pathname}
+                                        isCurrent={sectionState(pathname, item.href)}
                                         reducedMotion={reducedMotion}
                                         onNavigate={handleNavigation}
                                     />
@@ -238,25 +252,6 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                             </div>
                         </nav>
 
-                        <div className="hero-menu-footer">
-                            <div data-hero-menu-meta className="hero-menu-meta">
-                                <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[0.8rem] font-medium text-white/44 sm:gap-x-10 sm:text-sm">
-                                    {menuMetaLinks.map((item) => (
-                                        <a
-                                            key={item.href}
-                                            href={item.href}
-                                            onClick={(event) => handleNavigation(event, item.href)}
-                                            className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
-                                        >
-                                            {item.label}
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
-                            <div data-hero-menu-wordmark aria-hidden="true" className="hero-menu-wordmark">
-                                {siteConfig.name}
-                            </div>
-                        </div>
                     </div>
                 ) : null}
             </motion.dialog>

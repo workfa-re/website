@@ -5,25 +5,26 @@ export const contactDepartments = [
     {
         id: "allgemein",
         title: "Allgemein",
-        description: "Für deine Fragen, Ideen oder eine Zusammenarbeit mit Workfare.",
+        description: "Ideen, Feedback und Zusammenarbeit.",
         email: siteConfig.contactEmail,
     },
     {
         id: "support",
         title: "Support",
-        description: "Für Fragen zu deinem Konto, zu Jobs oder bei technischen Problemen.",
+        description: "Hilfe mit deinem Konto oder einem Job.",
         email: siteConfig.supportEmail,
     },
     {
         id: "presse",
         title: "Presse",
-        description: "Für Interviews, Medienanfragen und Berichte über Workfare.",
+        description: "Interviews und Medienanfragen.",
         email: siteConfig.pressEmail,
+        subject: "Presseanfrage",
     },
     {
         id: "datenschutz",
         title: "Datenschutz",
-        description: "Für Fragen zu deinen persönlichen Daten, Auskunft oder Löschung.",
+        description: "Auskunft oder Löschung deiner Daten.",
         email: siteConfig.privacyEmail,
     },
 ] as const satisfies readonly ContactDepartment[];

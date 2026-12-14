@@ -1,42 +1,34 @@
 import { brandLogo, socialPreview } from "@/config/brand";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/config/site";
+import { getTeamMember } from "@/content/team";
 import { serializeJsonLd } from "@/lib/json-ld";
-import { WebsiteThemeProvider } from "@/components/providers/WebsiteThemeProvider";
-import { DEFAULT_WEBSITE_THEME } from "@/config/website-theme";
+import { PageMotion } from "@/components/PageMotion";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./navigation.css";
+import "./platform.css";
+import "./journal.css";
+import "./team.css";
+import "./guides.css";
+import "./legal.css";
 
 const SITE_URL = siteConfig.url;
-
-const instrumentSerif = Instrument_Serif({
-    subsets: ["latin"],
-    weight: "400",
-    display: "swap",
-    variable: "--font-serif",
-});
-
-const geistSans = Geist({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700", "800"],
+const fontSans = localFont({
+    src: "./fonts/Geist-Latin.woff2",
+    weight: "100 900",
     display: "swap",
     variable: "--font-sans",
-});
-
-const geistMono = Geist_Mono({
-    subsets: ["latin"],
-    weight: ["400", "500"],
-    display: "swap",
-    variable: "--font-mono",
 });
 
 export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    themeColor: [
-        { media: "(prefers-color-scheme: dark)", color: "#02040b" },
-        { media: "(prefers-color-scheme: light)", color: "#02040b" },
-    ],
+    themeColor: "#f8fafc",
+    colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -89,7 +81,8 @@ export const metadata: Metadata = {
         canonical: "/",
     },
     icons: {
-        icon: "/favicon.ico",
+        icon: "/brand/jobbridge-favicon-32.png",
+        apple: "/brand/jobbridge-apple-touch-icon.png",
     },
 };
 
@@ -107,6 +100,7 @@ const websiteJsonLd = {
     },
 };
 
+const founder = getTeamMember("rezan");
 const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -119,6 +113,9 @@ const organizationJsonLd = {
         width: brandLogo.width,
         height: brandLogo.height,
     },
+    ...(founder && !founder.profilePending ? {
+        founder: { "@type": "Person", "@id": `${SITE_URL}${founder.profilePath}#person`, name: founder.name },
+    } : {}),
     image: new URL(socialPreview.url, SITE_URL).href,
     description: siteConfig.defaultDescription,
     email: siteConfig.contactEmail,
@@ -135,58 +132,20 @@ const organizationJsonLd = {
     ],
 };
 
-const webPageJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${SITE_URL}/#webpage`,
-    url: SITE_URL,
-    name: `${siteConfig.name} – ${siteConfig.defaultTitle}`,
-    description: siteConfig.defaultDescription,
-    isPartOf: {
-        "@id": `${SITE_URL}/#website`,
-    },
-    about: {
-        "@id": `${SITE_URL}/#organization`,
-    },
-    inLanguage: "de-DE",
-};
-
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html
-            lang="de"
-            data-scroll-behavior="smooth"
-            data-theme={DEFAULT_WEBSITE_THEME}
-            className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable} ${DEFAULT_WEBSITE_THEME}`}
-        >
+        <html lang="de" className={fontSans.variable}>
             <head>
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: serializeJsonLd(websiteJsonLd),
-                    }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: serializeJsonLd(organizationJsonLd),
-                    }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: serializeJsonLd(webPageJsonLd),
-                    }}
-                />
+                {[websiteJsonLd, organizationJsonLd].map(data => (
+                    <script key={data["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />
+                ))}
             </head>
-            <body className="min-h-screen bg-background font-sans antialiased">
-                <WebsiteThemeProvider initialTheme={DEFAULT_WEBSITE_THEME}>
-                    {children}
-                </WebsiteThemeProvider>
+            <body>
+                <a className="skip" href="#inhalt">Zum Inhalt</a>
+                <PageMotion />
+                <SiteHeader />
+                <main tabIndex={-1} id="inhalt">{children}</main>
+                <Footer />
             </body>
         </html>
     );

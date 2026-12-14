@@ -41,7 +41,7 @@ const collectionJsonLd = {
         "@id": `${siteConfig.url}/#website`,
     },
     hasPart: latestInsights.map((insight) => ({
-        "@type": insight.kind === "own" ? "BlogPosting" : "CreativeWork",
+        "@type": insight.kind === "external" ? "CreativeWork" : insight.newsEligible ? "NewsArticle" : "BlogPosting",
         name: insight.title,
         url: getInsightAbsoluteUrl(insight),
         datePublished: insight.publishedAt,

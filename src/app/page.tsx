@@ -1,54 +1,42 @@
-import { socialPreview } from "@/config/brand";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Hero } from "@/components/ui/animated-hero";
-import { HeroScrollDemo } from "@/components/ui/hero-scroll-demo";
-import { TrustNarrative } from "@/components/TrustNarrative";
-import { FeatureSections } from "@/components/FeatureSections";
-import { Footer } from "@/components/Footer";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { FeatureSections } from "@/components/FeatureSections";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
-    title: siteConfig.defaultTitle,
+    title: { absolute: `${siteConfig.defaultTitle} | ${siteConfig.name}` },
     description: siteConfig.defaultDescription,
-    alternates: {
-        canonical: "/",
-    },
-    openGraph: {
-        title: `${siteConfig.name} – ${siteConfig.defaultTitle}`,
-        description: siteConfig.defaultDescription,
-        url: "/",
-        images: [socialPreview],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: `${siteConfig.name} – ${siteConfig.defaultTitle}`,
-        description: siteConfig.defaultDescription,
-        images: [socialPreview.url],
-    },
+    alternates: { canonical: "/" },
+};
+const page = {
+    "@context": "https://schema.org", "@type": "WebPage", "@id": `${siteConfig.url}/#webpage`,
+    name: siteConfig.defaultTitle, description: siteConfig.defaultDescription, url: siteConfig.url, inLanguage: "de-DE",
+    isPartOf: { "@id": `${siteConfig.url}/#website` }, about: { "@id": `${siteConfig.url}/#organization` },
 };
 
-export default function HomePage() {
-    return (
-        <main className="min-h-screen bg-[#02040b] text-white font-sans selection:bg-blue-400/30 selection:text-blue-100">
-            <section className="relative flex min-h-[var(--hero-viewport)] w-full items-stretch justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_-22%,#0b1c31_0%,#060d1a_45%,#02040b_100%)] [--hero-inset:0.5rem] [--hero-viewport:100vh] supports-[height:100svh]:[--hero-viewport:100svh] sm:[--hero-inset:0.75rem] lg:[--hero-inset:1rem]">
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,4,11,0.6)_0%,rgba(2,4,11,0.28)_45%,rgba(2,4,11,0.8)_100%)]" />
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(148,163,184,0.08),transparent_48%)]" />
-                <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-40 bg-gradient-to-t from-[#02040b] to-transparent" />
-
-                <div className="relative z-10 flex w-full p-[var(--hero-inset)]">
-                    <Hero />
-                </div>
-            </section>
-
-            <section className="relative z-20">
-                <HeroScrollDemo />
-            </section>
-
-            <TrustNarrative />
-
-            <FeatureSections />
-
-            <Footer />
-        </main>
-    );
+export default function Home() {
+    return <div className="landing">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(page) }} />
+        <Hero />
+        <section className="walkthrough wrap" id="how-it-works" aria-labelledby="ablauf">
+            {/* Gartenfoto von Jelly Marketing, https://unsplash.com/photos/omKsrxTnrvw */}
+            <div className="garden-photo">
+                <Image src="/photos/garten.jpg" alt="Ein Jugendlicher und eine ältere Frau kümmern sich gemeinsam um ein Hochbeet."
+                    fill sizes="(min-width: 1334px) 600px, (min-width: 800px) 48vw, 95vw" />
+            </div>
+            <div>
+                <h2 id="ablauf">So vereinbart ihr einen Job</h2>
+                <ol className="steps">
+                    <li><h3>Ort prüfen</h3><p>Bei der Registrierung siehst du, ob JobBridge in deinem Ort verfügbar ist.</p></li>
+                    <li><h3>Aufgabe auswählen</h3><p>Schau dir an, wie lange der Job dauert und was du dafür bekommst.</p></li>
+                    <li><h3>Details klären</h3><p>Besprecht vor der Zusage, wann und wo ihr euch trefft und was du mitbringen sollst.</p></li>
+                </ol>
+                <a className="text-link" href="/plattform#kategorien">Alle Jobkategorien <ArrowRight aria-hidden="true"/></a>
+            </div>
+        </section>
+        <FeatureSections />
+    </div>;
 }

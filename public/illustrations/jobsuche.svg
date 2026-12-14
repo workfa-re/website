@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 130" fill="none" stroke="#1546cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+  <title>Eine Lupe über einem gefalteten Stadtplan</title>
+  <g transform="rotate(-6 80 72)">
+    <path d="M12 37 51 24l34 14 37-11 5 70-41 10-34-12-39 12Z" fill="#ecf4ff"/>
+    <path d="M51 24q2 39 1 71l34 12-1-69Z" fill="#c6defe"/>
+    <path d="M13 57q17-3 38-15l34 20 38-16M13 84l39-20 34 15 39-12m-98-35 2 38 14 27m21-5 8-29m29-37 6 67" stroke="#769fe7" stroke-width="1.25"/>
+    <path d="M12 37 51 24l34 14 37-11 5 70-41 10-34-12-39 12Z"/>
+    <path d="M24 89c13-23 23 1 38-22s17-11 28-14" stroke-dasharray="3 5"/>
+    <path d="M26 88q0 3-3 4-4 0-4-3 0-5 4-5t3 4Z" fill="#1546cb"/>
+  </g>
+  <path d="m119 76 8 8 7-6-9-9" fill="#fff"/>
+  <path d="M123 86q5-7 12-10l20 22c5 7-4 15-10 11Z" fill="#8bb7fc"/>
+  <path d="m129 86 15 16m-17-13 6 6" stroke-width="1.2"/>
+  <path d="M134 49c2 19-14 35-33 35-19 1-36-14-36-33-1-20 15-35 34-36 19-1 35 15 35 34Z" fill="#c4dcff"/>
+  <path d="M128 50c0 16-11 28-28 28-15 0-28-12-29-28 0-16 13-29 28-29s29 13 29 29Z" fill="#fff"/>
+  <path d="M101 67C97 61 87 49 87 43a13 13 0 0 1 26 0c0 7-8 17-12 24Z" fill="#8bb7fc"/>
+  <path d="M105 43a5 5 0 1 1-10 0c0-7 10-7 10 0Z" fill="#fff"/>
+  <path d="M76 46q1-10 10-16m22 42q11-5 15-15M33 114l22-2m-5 6 34-3m50 0 23-3" stroke-width="1.25"/>
+</svg>

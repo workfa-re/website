@@ -1,51 +1,41 @@
 import { appOrigin, websiteOrigin } from "./domains";
 
 export const siteConfig = {
-    name: "Workfare",
+    name: "JobBridge",
     url: websiteOrigin,
     appUrl: appOrigin,
-    contactEmail: "kontakt@workfare.team",
-    supportEmail: "support@workfare.team",
-    privacyEmail: "datenschutz@workfare.team",
-    pressEmail: "presse@workfare.team",
-    defaultTitle: "Sichere Taschengeldjobs für Jugendliche",
-    defaultDescription:
-        "Workfare verbindet Jugendliche, Eltern und Auftraggeber in Deutschland: sichere Taschengeldjobs, klare Rollen, Verifizierung und transparente Freigaben.",
+    projectUrl: "https://www.jugend-forscht.de/projekt/jobbridge-die-digitale-taschengeldboerse/",
+    contactEmail: "kontakt@jobbridge.team",
+    pressEmail: "presse@jobbridge.team",
+    founderEmail: "rezan.yalcin@jobbrid.ge",
+    // Customer Connect is retired. Only enable after validating a working integration.
+    supportChatAvailable: false,
+    supportEmail: "support@jobbridge.team",
+    privacyEmail: "datenschutz@jobbridge.team",
+    defaultTitle: "Taschengeldjobs in deiner Nähe",
+    defaultDescription: "Finde einen Taschengeldjob in deiner Nähe oder biete selbst einen Job an. Vereinbart gemeinsam, was zu tun ist, wie lange es dauert und was es dafür gibt.",
 } as const;
 
 export const mainNavItems = [
-    { label: "Startseite", href: "/" },
+    { label: "So geht’s", href: "/plattform" },
+    { label: "Für Eltern", href: "/eltern" },
     { label: "Sicherheit", href: "/sicherheit" },
     { label: "Einblicke", href: "/einblicke" },
     { label: "Kontakt", href: "/kontakt" },
 ] as const;
 
-export const menuMetaLinks = [
-    { label: "Plattform", href: siteConfig.appUrl },
-    { label: "Impressum", href: "/impressum" },
+export const footerLinks = [
+    { label: "Über uns", href: "/einblicke/ueber-uns" },
+    { label: "Pressekontakt", href: "/einblicke#presse" },
+    { label: "Kontakt", href: "/kontakt" },
     { label: "Datenschutz", href: "/datenschutz" },
-    { label: "E-Mail", href: `mailto:${siteConfig.contactEmail}` },
+    { label: "Impressum", href: "/impressum" },
 ] as const;
 
-export const placeholderPages = {
-    plattform: {
-        path: "/plattform",
-        navLabel: "Plattform",
-        eyebrow: "Plattform",
-        title: "Die digitale Taschengeldbörse",
-        description:
-            "Workfare bringt Jugendliche, Eltern und Auftraggeber in einem klaren digitalen Ablauf zusammen: lokale Aufgaben, nachvollziehbare Freigaben und transparente Kommunikation.",
-        metaDescription:
-            "Die Workfare-Plattform für sichere Taschengeldjobs: lokale Aufgaben, Verifizierung, Elternfreigaben und klare Rollen für Jugendliche, Eltern und Auftraggeber.",
-    },
-    demnaechst: {
-        path: "/demnaechst",
-        navLabel: "In Planung",
-        eyebrow: "In Planung",
-        title: "Wird vorbereitet",
-        description:
-            "Dieser Bereich bleibt bewusst reduziert, bis Inhalt und Funktion feststehen. Keine leere Seite, kein künstliches Versprechen.",
-        metaDescription:
-            "Ein vorbereiteter Workfare-Bereich für kommende Inhalte und Funktionen.",
-    },
+export const appLinks = {
+    signIn: `${appOrigin}/?authMode=signin`,
+    signUp: `${appOrigin}/?authMode=signup`,
+    jobs: `${appOrigin}/?authMode=signin&redirectTo=%2Fapp-home%2Fjobs`,
+    offer: `${appOrigin}/?authMode=signin&redirectTo=%2Fapp-home%2Foffers%2Fnew`,
+    costs: `${appOrigin}/legal/mitgliedschaft`,
 } as const;

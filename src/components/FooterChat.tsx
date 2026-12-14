@@ -130,38 +130,6 @@ function installChatWidgetOverrides() {
     document.head.appendChild(style);
 }
 
-function waitForTeamsWidget(timeoutMs = 8000) {
-    if (getTeamsButton() || getTeamsIframe()) {
-        relabelTeamsWidget();
-        return Promise.resolve();
-    }
-
-    return new Promise<void>((resolve, reject) => {
-        const timeout = window.setTimeout(() => {
-            cleanup();
-            reject(new Error("Teams chat widget did not become ready in time."));
-        }, timeoutMs);
-
-        const observer = new MutationObserver(() => {
-            if (getTeamsButton() || getTeamsIframe()) {
-                relabelTeamsWidget();
-                cleanup();
-                resolve();
-            }
-        });
-
-        const cleanup = () => {
-            window.clearTimeout(timeout);
-            observer.disconnect();
-        };
-
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-        });
-    });
-}
-
 function ensureTeamsChatScript() {
     installChatWidgetOverrides();
 
@@ -169,40 +137,45 @@ function ensureTeamsChatScript() {
         relabelTeamsWidget();
         return Promise.resolve();
     }
+    if (chatScriptPromise) return chatScriptPromise;
 
-    if (chatScriptPromise) {
-        return chatScriptPromise;
-    }
-
+    // A previous attempt can load successfully without creating a widget.
+    // Retry with a fresh script and bound the whole wait, including network time.
+    document.getElementById(CHAT_SCRIPT_ID)?.remove();
     chatScriptPromise = new Promise<void>((resolve, reject) => {
-        const existingScript = document.getElementById(CHAT_SCRIPT_ID);
-
-        if (existingScript) {
-            waitForTeamsWidget().then(resolve).catch(reject);
-            return;
-        }
-
         const script = document.createElement("script");
         script.id = CHAT_SCRIPT_ID;
-        script.type = "text/javascript";
         script.src = CHAT_SCRIPT_SRC;
         script.async = true;
         script.crossOrigin = "anonymous";
         script.setAttribute("environmentId", CHAT_ENVIRONMENT_ID);
         script.setAttribute("region", CHAT_REGION);
 
-        script.addEventListener("load", () => {
-            waitForTeamsWidget().then(resolve).catch(reject);
-        });
+        const observer = new MutationObserver(checkReady);
+        const timeout = window.setTimeout(failed, 8000);
 
-        script.addEventListener("error", () => {
-            chatScriptPromise = null;
-            reject(new Error("Teams chat script failed to load."));
-        });
+        function cleanup() {
+            window.clearTimeout(timeout);
+            observer.disconnect();
+            script.removeEventListener("load", checkReady);
+            script.removeEventListener("error", failed);
+        }
+        function checkReady() {
+            if (!getTeamsButton() && !getTeamsIframe()) return;
+            cleanup();
+            resolve();
+        }
+        function failed() {
+            cleanup();
+            script.remove();
+            reject(new Error("Teams chat unavailable."));
+        }
 
+        observer.observe(document.body, { childList: true, subtree: true });
+        script.addEventListener("load", checkReady);
+        script.addEventListener("error", failed);
         document.body.appendChild(script);
-    });
-
+    }).finally(() => { chatScriptPromise = null; });
     return chatScriptPromise;
 }
 
@@ -227,7 +200,7 @@ function openTeamsChat() {
 
 function getButtonLabel(status: ChatStatus) {
     if (status === "loading") {
-        return "Chat öffnet...";
+        return "Chat öffnet …";
     }
 
     if (status === "error") {
@@ -238,6 +211,24 @@ function getButtonLabel(status: ChatStatus) {
 }
 
 export function FooterChat() {
+    if (!siteConfig.supportChatAvailable) {
+        return (
+            <section id="chat" className="chat-line" aria-label={CHAT_LABEL}>
+                <div>
+                    <h2>Support-Chat</h2>
+                    <p id="chat-outage">Der Chat ist derzeit nicht verfügbar. Schreib uns an <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</p>
+                </div>
+                <button type="button" className="glass-button" aria-describedby="chat-outage" disabled>
+                    <MessageCircle size={18} aria-hidden="true" /> Chat öffnen
+                </button>
+            </section>
+        );
+    }
+
+    return <TeamsChat />;
+}
+
+function TeamsChat() {
     const [status, setStatus] = useState<ChatStatus>("idle");
     const isOpeningRef = useRef(false);
 
@@ -267,10 +258,10 @@ export function FooterChat() {
 
         try {
             await ensureTeamsChatScript();
+            if (!getChatHost()) return;
             openTeamsChat();
             setStatus("ready");
         } catch {
-            chatScriptPromise = null;
             setStatus("error");
         } finally {
             isOpeningRef.current = false;
@@ -282,35 +273,17 @@ export function FooterChat() {
     return (
         <>
             <style id={CHAT_WIDGET_STYLE_ID}>{CHAT_WIDGET_OVERRIDE_CSS}</style>
-            <section
-                aria-label={CHAT_LABEL}
-                data-chatclient-host
-                className="relative z-20 bg-black px-4 pb-10 pt-6 md:pb-12 md:pt-8"
-            >
-                <div className="mx-auto flex max-w-7xl flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                    <div className="max-w-xl">
-                        <h2 className="text-[1.05rem] font-medium tracking-[-0.02em] text-white">
-                            Fragen zu {siteConfig.name}?
-                        </h2>
-                        <p className="mt-1.5 text-sm leading-6 text-neutral-400">
-                            Öffnet den Chat direkt auf dieser Seite.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={openChat}
-                        disabled={isLoading}
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white px-4 text-sm font-medium text-neutral-950 shadow-[0_14px_36px_rgba(255,255,255,0.08)] transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-70 sm:w-auto"
-                    >
-                        {isLoading ? (
-                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        ) : (
-                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        )}
-                        {getButtonLabel(status)}
-                    </button>
+            <section data-chatclient-host id="chat" className="chat-line" aria-label={CHAT_LABEL}>
+                <div>
+                    <h2>Lieber schreiben?</h2>
+                    <p>Für eine kurze Frage kannst du hier den Support-Chat öffnen.</p>
+                    <p className="chat-privacy">Erst beim Öffnen stellen wir eine Verbindung zu Microsoft Teams her. <a href="/datenschutz#kontakt-und-chat">Datenschutz</a></p>
+                    <div role="status">{status === "error" && <>Der Chat ist gerade nicht erreichbar. Schreib uns an <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</>}</div>
                 </div>
+                <button type="button" onClick={openChat} disabled={isLoading} className="glass-button">
+                    {isLoading ? <Loader2 className="motion-safe:animate-spin" size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}
+                    {getButtonLabel(status)}
+                </button>
             </section>
         </>
     );

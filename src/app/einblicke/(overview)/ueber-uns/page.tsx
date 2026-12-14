@@ -6,7 +6,7 @@ import { teamMembers, type TeamMember } from "@/content/team";
 import { serializeJsonLd } from "@/lib/json-ld";
 
 const path = "/einblicke/ueber-uns";
-const description = "Die Idee hinter Workfare und die Menschen, die daran arbeiten. Lerne unser Team kennen und finde die passenden Kontaktwege.";
+const description = "Die Idee hinter JobBridge und die Menschen, die daran arbeiten. Lerne unser Team kennen und finde die passenden Kontaktwege.";
 const title = `Über uns | ${siteConfig.name}`;
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ const aboutJsonLd = {
     inLanguage: "de-DE",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     about: { "@id": `${siteConfig.url}/#organization` },
-    mainEntity: teamMembers.map((member: TeamMember) => ({
+    mainEntity: teamMembers.filter((member: TeamMember) => !member.profilePending).map((member: TeamMember) => ({
         "@type": "Person",
         "@id": `${siteConfig.url}${member.profilePath}#person`,
         name: member.name,

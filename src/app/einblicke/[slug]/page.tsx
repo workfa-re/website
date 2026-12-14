@@ -16,6 +16,7 @@ import {
 } from "@/content/insights";
 import { getTeamMember } from "@/content/team";
 import { siteConfig } from "@/config/site";
+import { pageTitle } from "@/lib/page-meta";
 import { serializeJsonLd } from "@/lib/json-ld";
 
 type InsightArticleRouteProps = {
@@ -33,10 +34,11 @@ export function generateStaticParams() {
 function getOwnInsightMetadata(article: OwnInsight): Metadata {
     const author = getTeamMember(article.authorSlug);
     const path = getInsightCanonicalPath(article);
+    const title = pageTitle(article.title);
     const previewImage = article.image ? { url: article.image.src, alt: article.image.alt } : socialPreview;
 
     return {
-        title: article.title,
+        title: { absolute: title },
         description: article.description,
         authors: [
             {
@@ -49,7 +51,7 @@ function getOwnInsightMetadata(article: OwnInsight): Metadata {
             types: { "application/rss+xml": "/feed.xml" },
         },
         openGraph: {
-            title: `${article.title} | ${siteConfig.name}`,
+            title,
             description: article.description,
             url: path,
             type: "article",
@@ -61,7 +63,7 @@ function getOwnInsightMetadata(article: OwnInsight): Metadata {
         },
         twitter: {
             card: "summary_large_image",
-            title: `${article.title} | ${siteConfig.name}`,
+            title,
             description: article.description,
             images: [previewImage.url],
         },
@@ -70,17 +72,18 @@ function getOwnInsightMetadata(article: OwnInsight): Metadata {
 
 function getExternalInsightMetadata(insight: ExternalInsight): Metadata {
     const path = getInsightCanonicalPath(insight);
+    const title = pageTitle(insight.title);
     const previewImage = insight.image ? { url: insight.image.src, alt: insight.image.alt } : socialPreview;
 
     return {
-        title: insight.title,
+        title: { absolute: title },
         description: insight.excerpt,
         alternates: {
             canonical: path,
             types: { "application/rss+xml": "/feed.xml" },
         },
         openGraph: {
-            title: `${insight.title} | ${siteConfig.name}`,
+            title,
             description: insight.excerpt,
             url: path,
             // This is our source reference page, not the external publisher's article.
@@ -89,7 +92,7 @@ function getExternalInsightMetadata(insight: ExternalInsight): Metadata {
         },
         twitter: {
             card: "summary_large_image",
-            title: `${insight.title} | ${siteConfig.name}`,
+            title,
             description: insight.excerpt,
             images: [previewImage.url],
         },
@@ -188,7 +191,7 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
 
     const articleJsonLd = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
+        "@type": article.newsEligible ? "NewsArticle" : "BlogPosting",
         "@id": `${articleUrl}#article`,
         headline: article.title,
         description: article.description,

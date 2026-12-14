@@ -1,13 +1,13 @@
 export const brandLogo = {
-    url: "/brand/workfare-logo.png",
-    width: 367,
-    height: 100,
-    alt: "Workfare",
+    url: "/brand/jobbridge-icon-512.png",
+    width: 512,
+    height: 512,
+    alt: "JobBridge",
 } as const;
 
 export const socialPreview = {
-    url: "/workfare-preview.png",
+    url: "/og-image.png",
     width: 1200,
     height: 630,
-    alt: "Workfare – offizielles Logo",
+    alt: "JobBridge – Taschengeldjobs in deiner Nähe",
 } as const;

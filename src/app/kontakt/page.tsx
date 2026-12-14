@@ -8,7 +8,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 const path = "/kontakt";
 const pageUrl = `${siteConfig.url}${path}`;
 const title = `Kontakt | ${siteConfig.name}`;
-const description = "Kontakt zu Workfare: die passenden E-Mail-Adressen für allgemeine Fragen, Support, Presse und Datenschutz sowie direkte Kontakte zum Team.";
+const description = "Kontakt zu JobBridge: die passenden E-Mail-Adressen für allgemeine Fragen, Support, Presse und Datenschutz.";
 
 export const metadata: Metadata = {
     title: "Kontakt",

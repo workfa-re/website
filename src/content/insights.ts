@@ -36,6 +36,7 @@ export type OwnInsight = {
     };
     body: ArticleBlock[];
     featured?: boolean;
+    leadStory?: boolean;
     newsEligible?: boolean;
 };
 
@@ -57,6 +58,7 @@ export type ExternalInsight = {
     };
     tags: string[];
     featured?: boolean;
+    leadStory?: boolean;
 };
 
 export type Insight = OwnInsight | ExternalInsight;
@@ -67,9 +69,9 @@ export const insightsPage = {
     title: "Einblicke",
     eyebrow: "Journal",
     description:
-        "Beiträge, Medienberichte und Hintergründe über Workfare, sichere Taschengeldjobs und die Arbeit hinter der Plattform.",
+        "Beiträge, Medienberichte und Hintergründe über JobBridge, sichere Taschengeldjobs und die Arbeit hinter der Plattform.",
     metaDescription:
-        "Einblicke in Workfare: eigene Beiträge, Medienberichte und Hintergründe zur Plattform. Mit Quellen, Autoren und den Menschen hinter Workfare.",
+        "Einblicke in JobBridge: eigene Beiträge, Medienberichte und Hintergründe zur Plattform. Mit Quellen, Autoren und den Menschen hinter JobBridge.",
 } as const;
 
 export const ownInsights = [
@@ -78,7 +80,7 @@ export const ownInsights = [
         slug: "warum-jobbridge-entstanden-ist",
         title: "Warum JobBridge entstanden ist",
         excerpt:
-            "Eine kurze Einordnung, weshalb JobBridge mehr sein soll als eine digitale Jobliste und warum Sicherheit von Anfang an mitgedacht wird.",
+            "Rezan Yalcin erklärt, wie aus der Suche nach einem Taschengeldjob die Idee für eine digitale Taschengeldbörse in Rheinbach wurde.",
         description:
             "Rezan Yalcin erklärt, aus welchem Problem JobBridge entstanden ist und warum Jugendliche, Eltern und Auftraggeber klare Rollen brauchen.",
         category: "Hintergrund",
@@ -87,11 +89,10 @@ export const ownInsights = [
         readingTime: "3 Min.",
         authorSlug: "rezan",
         tags: ["JobBridge", "Rezan Yalcin", "Taschengeldjobs", "Jugendschutz"],
-        heroLine: "Aus einer einfachen Frage wurde eine Plattform: Wie können Jugendliche sicherer lokale Jobs finden?",
-        editorialNote: "Workfare hieß früher JobBridge. Dieser Beitrag beschreibt die ursprüngliche Idee unter dem damaligen Namen.",
+        heroLine: "Wie finden Jugendliche ihren ersten Job und Nachbarn die Hilfe, die sie brauchen?",
         image: {
             src: "/insights/jobbridge-author-article-cover.png",
-            alt: "Die frühere JobBridge-Markenkarte mit Brückenlogo auf blauem Hintergrund.",
+            alt: "Der Schriftzug von JobBridge mit dem Brückenlogo.",
             position: "center center",
         },
         featured: true,
@@ -141,6 +142,7 @@ export const externalInsights = [
     {
         kind: "external",
         id: "wdr-studiogespraech-rezan-yalcin-app-entwickler",
+        leadStory: true,
         title: "Studiogespräch: Rezan Yalcin, App-Entwickler",
         excerpt:
             "Im WDR-Studiogespräch spricht Rezan Yalcin über JobBridge, seine App-Entwicklung und den Erfolg bei Jugend forscht.",
@@ -244,8 +246,7 @@ export const externalInsights = [
         publishedAt: "2026-05-31T10:00:00+02:00",
         sourceName: "Jugend forscht",
         sourceUrl: "https://www.jugend-forscht.de",
-        externalUrl:
-            "https://www.jugend-forscht.de/index.php?id=262&tx_smsjufoprojects_smsjufprojectdb%5Bproject%5D=7820&tx_smsjufoprojects_smsjufprojectdb%5Baction%5D=show&tx_smsjufoprojects_smsjufprojectdb%5Bcontroller%5D=Project&cHash=e139c32f72277b9b127908cdb4f044db",
+        externalUrl: siteConfig.projectUrl,
         image: {
             src: "/insights/jugend-forscht-jobbridge-offiziell-4-preis.jpg",
             alt: "Offizielles Jugend-forscht-Projektbild zu JobBridge.",
@@ -312,7 +313,7 @@ export const externalInsights = [
 ] as const satisfies ExternalInsight[];
 
 export const allInsights = [...ownInsights, ...externalInsights].toSorted((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt),
+    Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
 );
 
 export const latestInsights = allInsights.slice(0, 6);
@@ -367,6 +368,7 @@ export function formatInsightDate(value: string) {
     return new Intl.DateTimeFormat("de-DE", {
         day: "2-digit",
         month: "long",
+        timeZone: "Europe/Berlin",
         year: "numeric",
     }).format(new Date(value));
 }

@@ -1,54 +1,40 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { formatInsightDate, getInsightUrl, type Insight } from "@/content/insights";
+import Link from "next/link";
+import { Play } from "lucide-react";
+import { formatInsightDate, getInsightPath, type Insight } from "@/content/insights";
 import { getTeamMember } from "@/content/team";
-import { siteConfig } from "@/config/site";
-import { brandLogo } from "@/config/brand";
-import styles from "./InsightCard.module.css";
 
-type InsightCardProps = { insight: Insight; headingLevel?: 2 | 3 };
+interface CardProps {
+    insight: Insight;
+    headingLevel?: 2 | 3;
+    layout?: "standard" | "feature" | "side" | "row";
+    eager?: boolean;
+}
 
-export function InsightCard({ insight, headingLevel = 2 }: InsightCardProps) {
+export function InsightCard({ insight, headingLevel = 3, layout = "standard", eager }: CardProps) {
     const author = insight.kind === "own" ? getTeamMember(insight.authorSlug) : undefined;
-    const Heading = headingLevel === 3 ? "h3" : "h2";
-
-    return (
-        <article className={styles.card}>
-            <Link href={getInsightUrl(insight)} className={styles.link}>
-                <div className={styles.visual}>
-                    {insight.image ? (
-                        <Image
-                            src={insight.image.src} alt={insight.image.alt} fill
-                            sizes="(min-width: 1280px) 580px, (min-width: 900px) 46vw, 92vw"
-                            className={styles.image}
-                            style={{ objectPosition: insight.image.position ?? "center" }}
-                        />
-                    ) : (
-                        <span className={styles.fallback}>
-                            <Image
-                                src={brandLogo.url}
-                                alt={brandLogo.alt}
-                                width={brandLogo.width}
-                                height={brandLogo.height}
-                                className={styles.fallbackLogo}
-                            />
-                        </span>
-                    )}
-                </div>
-                <div className={styles.content}>
-                    <div className={styles.meta}>
-                        <span>{insight.kind === "external" ? insight.sourceName : (author?.displayName ?? siteConfig.name)}</span>
-                        <time dateTime={insight.publishedAt}>{formatInsightDate(insight.publishedAt)}</time>
-                    </div>
-                    <Heading className={styles.title}>{insight.title}</Heading>
-                    <p className={styles.excerpt}>{insight.excerpt}</p>
-                    <div className={styles.footer}>
-                        <span>{insight.kind === "own" ? `Aus Workfare · ${insight.category}` : insight.category}</span>
-                        <span className={styles.arrow} aria-hidden="true"><ArrowUpRight size={18} /></span>
-                    </div>
-                </div>
-            </Link>
-        </article>
-    );
+    const Title = headingLevel === 2 ? "h2" : "h3";
+    const video = insight.category === "Video";
+    const sizes = {
+        feature: "(min-width: 1334px) 750px, (min-width: 860px) 58vw, 92vw",
+        side: "(min-width: 1334px) 388px, (min-width: 860px) 30vw, (min-width: 620px) 44vw, 30vw",
+        standard: "(min-width: 1334px) 378px, (min-width: 860px) 30vw, (min-width: 620px) 44vw, 30vw",
+        row: "(min-width: 820px) 170px, (min-width: 600px) 20vw, 28vw",
+    }[layout];
+    return <article className={`story-card story-${layout}`}>
+        {insight.image && <div className="story-thumb">
+            <Image src={insight.image.src} alt={insight.image.alt} fill sizes={sizes}
+                loading={eager ? "eager" : "lazy"} style={{ objectPosition:insight.image.position }}/>
+            {video && <span className="video-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
+        </div>}
+        <div className="story-card-copy">
+            <div className="credit">
+                {author ? <Link href={author.profilePath}>{author.displayName}</Link> :
+                    <span>{insight.kind === "external" ? insight.sourceName : "JobBridge"}</span>}
+                <time dateTime={insight.publishedAt}>{formatInsightDate(insight.publishedAt)}</time>
+            </div>
+            <Title><Link href={getInsightPath(insight)}>{insight.title}</Link></Title>
+            {layout === "feature" && <p>{insight.excerpt}</p>}
+        </div>
+    </article>;
 }

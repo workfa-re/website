@@ -105,7 +105,7 @@ export function LivePlatformDemo() {
                         key={`${role}-${attempt}`}
                         ref={frameRef}
                         id="platform-demo-frame"
-                        title={`Workfare – ${currentRole.label}${currentRole.note ? ` (${currentRole.note})` : ""} mit Demodaten`}
+                        title={`JobBridge – ${currentRole.label}${currentRole.note ? ` (${currentRole.note})` : ""} mit Demodaten`}
                         src={frameUrl.href}
                         inert={loadedRole !== role}
                         loading="lazy"

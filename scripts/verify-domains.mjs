@@ -28,11 +28,11 @@ const app = "https://my.jobbridge.app";
 const routes = new Map([
   ["/", site + "/"], ["/app", site + "/#how-it-works"], ["/my", app + "/"],
   ["/login", app + "/?authMode=signin"], ["/anmelden", app + "/?authMode=signin"],
-  ["/start", app + "/?authMode=signup"], ["/eltern", site + "/#fuer-wen"],
+  ["/start", app + "/?authMode=signup"], ["/eltern", site + "/eltern"],
   ["/jobs", app + "/app-home/jobs"], ["/anbieten", app + "/app-home/offers/new"],
   ["/kosten", app + "/legal/mitgliedschaft"], ["/hilfe", site + "/sicherheit#hilfe"],
-  ["/presse", site + "/einblicke"], ["/wissen", site + "/einblicke"],
-  ["/team", site + "/einblicke/ueber-uns"],
+  ["/presse", site + "/einblicke#presse"], ["/wissen", site + "/einblicke"],
+  ["/team", site + "/einblicke/ueber-uns#team"],
   ...["schule", "schulen", "wechsel", "konto-loeschen"].map(name => ["/" + name, site + "/kontakt"]),
   ...["kontakt", "sicherheit", "plattform", "datenschutz", "impressum"].map(name => ["/" + name, site + "/" + name]),
 ]);
@@ -138,6 +138,44 @@ for (const path of pages) {
   const canonical = text.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(new URL(canonical).href, new URL(path, site).href, path);
   assert(!text.includes("https://app.workfa.re"), path);
+  if (path === "/") {
+    const intro = text.match(/<div [^>]*data-hero-intro[^>]*>(.*?)<\/div>/s)?.[1];
+    assert(intro, "missing homepage intro");
+    assert.equal(intro.match(/<(?:a|button)\b/g)?.length, 1, "one primary action above the cards");
+    assert(intro.includes(`href="${app}"`), "intro opens the platform");
+    assert(text.includes('href="/plattform#kategorien"'), "missing direct path to job categories");
+    const deck = text.match(/<div [^>]*data-hero-visual[^>]*>(.*?)<\/section>/s)?.[1];
+    assert(deck?.includes("data-hero-card") && !/<a\b/.test(deck), "example cards must be link-free");
+    assert(!deck.includes("Beispiel"), "category labels on the job cards");
+    const closing = text.match(/<section [^>]*id="so-gehts"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert(closing?.includes(`href="${app}"`), "closing action opens the platform");
+    assert(!text.includes('href="/demo"') && !text.includes("<iframe"), "no embedded demo on the homepage");
+  }
+  if (path === "/kontakt") {
+    const chat = text.match(/<section [^>]*id="chat"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert(chat, "missing chat contact");
+    if (/<button [^>]*disabled/.test(chat)) {
+      assert(chat.includes("nicht verfügbar") && chat.includes("mailto:support@jobbridge.team"), "explain chat outage and offer email");
+    }
+  }
+  if (path === "/plattform") {
+    for (const role of ["job-finden", "job-anbieten"]) {
+      assert(text.includes(`id="${role}"`), "missing homepage target " + role);
+    }
+    const categories = [...text.matchAll(/<li [^>]*id="kategorie-([a-z_]+)"[^>]*>(.*?)<\/li>/gs)];
+    assert(text.includes('id="kategorien"'), "missing category overview");
+    assert.equal(categories.length, 9);
+    assert.deepEqual(new Set(categories.map(([, id]) => id)),
+      new Set(["garden", "household", "babysitting", "tutoring", "it_help", "moving", "pets", "shopping", "other"]));
+    for (const [, id, card] of categories) {
+      assert.match(card, /<h3>[^<]+<\/h3><p>[^<]+<\/p>/, "missing title or category description");
+      const file = `/illustrations/categories/${id}.svg`;
+      assert(card.includes(`src="${file}"`), "missing category artwork " + id);
+      const svg = await request(file, "jobbridge.app");
+      assert.equal(svg.status, 200, file);
+      assert.match(svg.headers["content-type"], /^image\/svg\+xml/);
+    }
+  }
   for (const dest of routes.values()) {
     const url = new URL(dest);
     if (url.origin === site && url.pathname === path && url.hash) {

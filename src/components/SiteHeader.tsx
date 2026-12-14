@@ -1,25 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { BrandMark } from "@/components/BrandMark";
-import { SiteMenuButton } from "@/components/SiteMenu";
-import { siteConfig } from "@/config/site";
+import { ArrowLeft } from "lucide-react";
+import { SiteMenuButton, sectionState } from "./SiteMenu";
+import { mainNavItems } from "@/config/site";
 
-export function SiteHeader({ className = "" }: { className?: string }) {
-    return (
-        <header className={`flex items-center justify-between ${className}`}>
-            <Link
-                href="/"
-                aria-label={`${siteConfig.name} Startseite`}
-                className="brand-link inline-flex min-h-11 items-center gap-3 rounded-[1.125rem] outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#02040b]"
-            >
-                <span className="glass-control" aria-hidden="true">
-                    <BrandMark className="h-[18px] w-[29px]" />
-                </span>
-                <span className="brand-wordmark text-[1.25rem] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[1.3rem]">
-                    {siteConfig.name}
-                </span>
-            </Link>
+export function Wordmark() {
+    return <Link href="/" className="wordmark brand-link" aria-label="JobBridge Startseite">
+        <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span>JobBridge
+    </Link>;
+}
 
+export function SiteHeader() {
+    const current = usePathname();
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        function update() { setScrolled(window.scrollY > 24); }
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        return () => window.removeEventListener("scroll", update);
+    }, []);
+
+    return <header className={`site-head${current === "/" ? " home-head" : ""}${scrolled ? " scrolled" : ""}`}>
+        <div className="head-inner">
+            <Wordmark />
+            {current !== "/" && <Link className="home-link" href="/">
+                <ArrowLeft size={17} aria-hidden="true" />
+                <span>Start<span className="desktop-only">seite</span></span>
+            </Link>}
+            <nav className="desktop-nav" aria-label="Hauptnavigation">
+                {mainNavItems.map(({ label, href }) =>
+                    <Link key={href} href={href} aria-current={sectionState(current, href)}>{label}</Link>)}
+            </nav>
             <SiteMenuButton />
-        </header>
-    );
+            <noscript><details className="no-script">
+                <summary>Menü</summary>
+                <nav>{mainNavItems.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+            </details></noscript>
+        </div>
+    </header>;
 }

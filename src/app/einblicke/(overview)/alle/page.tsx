@@ -1,6 +1,5 @@
 import { socialPreview } from "@/config/brand";
 import type { Metadata } from "next";
-import styles from "@/components/insights/InsightsIndex.module.css";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { allInsights, getInsightAbsoluteUrl, insightsPage } from "@/content/insights";
 import { siteConfig } from "@/config/site";
@@ -9,14 +8,14 @@ import { serializeJsonLd } from "@/lib/json-ld";
 export const metadata: Metadata = {
     title: "Alle Einblicke",
     description:
-        "Alle Workfare-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
+        "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
     alternates: {
         canonical: `${insightsPage.path}/alle`,
     },
     openGraph: {
         title: `Alle Einblicke | ${siteConfig.name}`,
         description:
-            "Alle Workfare-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
+            "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
         url: `${insightsPage.path}/alle`,
         type: "website",
         images: [socialPreview],
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: `Alle Einblicke | ${siteConfig.name}`,
         description:
-            "Alle Workfare-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
+            "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
         images: [socialPreview.url],
     },
 };
@@ -39,7 +38,7 @@ const collectionJsonLd = {
     description: metadata.description,
     inLanguage: "de-DE",
     hasPart: allInsights.map((insight) => ({
-        "@type": insight.kind === "own" ? "BlogPosting" : "CreativeWork",
+        "@type": insight.kind === "external" ? "CreativeWork" : insight.newsEligible ? "NewsArticle" : "BlogPosting",
         name: insight.title,
         url: getInsightAbsoluteUrl(insight),
         datePublished: insight.publishedAt,
@@ -54,14 +53,10 @@ export default function AllInsightsPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionJsonLd) }}
             />
-            <section className={styles.latest} aria-labelledby="all-insights-heading">
-                <div className={styles.sectionHeading}>
-                    <h2 id="all-insights-heading">Alle Beiträge</h2>
-                </div>
-                <div className={styles.articleGrid}>
-                    {allInsights.map((insight) => (
-                        <InsightCard key={insight.kind === "own" ? insight.slug : insight.id} insight={insight} headingLevel={3} />
-                    ))}
+            <section className="journal-section archive">
+                <h2>Alle Beiträge</h2>
+                <div className="archive-list">
+                    {allInsights.map((post, index) => <InsightCard key={getInsightAbsoluteUrl(post)} insight={post} layout="row" eager={index < 3}/>)}
                 </div>
             </section>
         </>

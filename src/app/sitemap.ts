@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.6,
         },
         {
-            url: `${baseUrl}/demnaechst`,
+            url: `${baseUrl}/eltern`,
             changeFrequency: "monthly",
             priority: 0.1,
         },
@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: "featured" in insight && insight.featured ? 0.72 : 0.55,
     }));
 
-    const teamRoutes = teamMembers.map((member) => ({
+    const teamRoutes = teamMembers.filter(member => !("profilePending" in member && member.profilePending)).map((member) => ({
         url: `${baseUrl}${member.profilePath}`,
         changeFrequency: "monthly" as const,
         priority: 0.45,

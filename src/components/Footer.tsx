@@ -1,60 +1,31 @@
-"use client";
-
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Leaf } from "lucide-react";
-import { FooterChat } from "./FooterChat";
-import { siteConfig } from "@/config/site";
+import { appLinks, footerLinks } from "@/config/site";
+import { Wordmark } from "./SiteHeader";
 
-export function Footer({ showChat = true }: { showChat?: boolean }) {
-    return (
-        <>
-            {showChat ? <FooterChat /> : null}
-
-            <footer className="relative z-10 border-t border-white/10 bg-black">
-                <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-12 pt-8">
-                    <div className="flex flex-col items-center justify-between gap-6 text-neutral-500 md:flex-row">
-                        <div className="text-sm">
-                            <span className="font-semibold text-white">{siteConfig.name}</span>{" "}
-                            – die digitale Taschengeldbörse für Deutschland
-                        </div>
-                        <nav aria-label="Footer-Navigation" className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
-                            <a
-                                href={siteConfig.appUrl}
-                                className="cursor-pointer transition-colors hover:text-white"
-                            >
-                                Zur Plattform
-                            </a>
-                            <Link href="/einblicke" className="transition-colors hover:text-white">
-                                Einblicke
-                            </Link>
-                            <Link href="/kontakt" className="transition-colors hover:text-white">
-                                Kontakt
-                            </Link>
-                            <Link href="/impressum" className="transition-colors hover:text-white">
-                                Impressum
-                            </Link>
-                            <Link href="/datenschutz" className="transition-colors hover:text-white">
-                                Datenschutz
-                            </Link>
-                        </nav>
-                    </div>
-
-                    <div className="flex justify-center md:justify-start">
-                        <a
-                            href="https://climate.stripe.com/rXyipE"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center gap-2 text-xs text-neutral-500 transition-colors duration-300 hover:text-emerald-400"
-                        >
-                            <Leaf className="h-3 w-3" />
-                            <span>Wir spenden 5 % unserer Einnahmen für die CO₂-Entnahme.</span>
-                            <span className="underline decoration-neutral-700 underline-offset-2 transition-colors group-hover:decoration-emerald-400/50">
-                                Mehr erfahren
-                            </span>
-                        </a>
-                    </div>
+export function Footer() {
+    return <footer className="site-foot">
+        <div className="wrap">
+            <div className="foot-top">
+                <div>
+                    <Wordmark />
+                    <p>Taschengeldjobs in deiner Nähe.</p>
                 </div>
-            </footer>
-        </>
-    );
+                <nav aria-label="Team und Kontakt">
+                    {footerLinks.slice(0, 3).map(({href,label}) => href.includes("#")
+                        ? <a key={href} href={href}>{label}</a>
+                        : <Link key={href} href={href}>{label}</Link>)}
+                </nav>
+                <nav aria-label="Mein Konto">
+                    <a href={appLinks.signIn}>Anmelden <ArrowUpRight aria-hidden="true" size={16}/></a>
+                    <a href={appLinks.costs}>Mitgliedschaft und Kosten <ArrowUpRight aria-hidden="true" size={16}/></a>
+                </nav>
+            </div>
+            <div className="foot-end">
+                <span>© {new Date().getFullYear()} JobBridge</span>
+                <nav aria-label="Rechtliches">{footerLinks.slice(3).map(({href,label}) =>
+                    <Link key={href} href={href}>{label}</Link>)}</nav>
+            </div>
+        </div>
+    </footer>;
 }

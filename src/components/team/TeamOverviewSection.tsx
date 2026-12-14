@@ -2,48 +2,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { teamMembers, type TeamMember } from "@/content/team";
-import { ProfilePortraitPlaceholder } from "./ProfilePortraitPlaceholder";
-import styles from "@/components/about/AboutPage.module.css";
 
-const members: readonly TeamMember[] = teamMembers;
+export function MemberVisual({ member, prominent = false }: { member: TeamMember; prominent?: boolean }) {
+    const photo = member.profileImage;
+    if (photo) return <div className="person-photo">
+        <Image src={photo.src} alt={photo.alt} fill preload={prominent} loading={prominent ? undefined : "eager"}
+            sizes={prominent ? "(min-width: 760px) 410px, 250px" : "(min-width: 800px) 140px, 104px"}
+            style={{objectPosition:photo.position}}/>
+    </div>;
+    return <div className="role-drawing">
+        <Image src="/illustrations/notizbuch.svg"
+            alt="" width={220} height={188} unoptimized/>
+    </div>;
+}
 
 export function TeamOverviewSection() {
-    return (
-        <section id="team" className={styles.teamSection} aria-labelledby="team-heading">
-            <div className={styles.sectionHeading}>
-                <h2 id="team-heading">Das Team</h2>
-                <p>Die Menschen hinter Workfare.</p>
-            </div>
-            <ul className={styles.teamGrid}>
-                {members.map((member) => (
-                    <li key={member.slug}>
-                        <Link href={member.profilePath} className={`content-panel ${styles.memberCard}`}>
-                            <span className={styles.portrait}>
-                                {member.profileImage ? (
-                                    <Image
-                                        src={member.profileImage.src}
-                                        alt={member.profileImage.alt}
-                                        fill
-                                        sizes="80px"
-                                        className={styles.portraitImage}
-                                        style={{ objectPosition: member.profileImage.position ?? "center" }}
-                                    />
-                                ) : (
-                                    <ProfilePortraitPlaceholder compact />
-                                )}
-                            </span>
-                            <span className={styles.memberInfo}>
-                                <span className={styles.memberName}>{member.displayName}</span>
-                                <span className={styles.memberRole}>{member.role}</span>
-                                <span className={styles.profileLink}>
-                                    Profil ansehen
-                                    <ArrowUpRight size={15} aria-hidden="true" />
-                                </span>
-                            </span>
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </section>
-    );
+    return <section id="team" aria-labelledby="team-heading" className="journal-section">
+        <h2 id="team-heading">Das Team hinter JobBridge</h2>
+        <ul className="people">
+            {teamMembers.filter((member: TeamMember) => !member.profilePending).map(member =>
+                <li key={member.slug}>
+                    <Link href={member.profilePath}>
+                        <MemberVisual member={member}/>
+                        <div>
+                            <h3>{member.displayName}</h3>
+                            <p>{member.role}</p>
+                            <span>Zum Profil <ArrowUpRight size={17} aria-hidden="true"/></span>
+                        </div>
+                    </Link>
+                </li>)}
+            <li className="private-member">
+                <div className="role-drawing">
+                    <Image src="/illustrations/kompass.svg" alt="" width={220} height={188} unoptimized/>
+                </div>
+                <div>
+                    <h3><span className="sr-only">Name nicht öffentlich</span>
+                        <span className="redacted" aria-hidden="true" />
+                    </h3>
+                    <p>Business Angel</p>
+                </div>
+            </li>
+        </ul>
+    </section>;
 }
