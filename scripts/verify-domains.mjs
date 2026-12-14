@@ -87,11 +87,18 @@ for (const host of ["workfa.re", "www.workfa.re"]) {
     assert.equal(first.status, 308);
     assert.equal(first.location, site + path);
     const flag = first.headers["set-cookie"]?.[0];
-    assert.match(flag, /^__Host-jb-move=1;/);
+    assert.match(flag, /^__Host-jb-move=[0-9a-f]{16};/);
     assert.match(flag, /Max-Age=5;/);
     assert.match(flag, /Secure/);
     assert.match(flag, /HttpOnly/);
-    const retry = await request(path, host, "GET", { ...nav, cookie: flag.split(";")[0] });
+    const nextHeaders = { ...nav, cookie: flag.split(";")[0] };
+    for (const other of ["/sicherheit", "/kontakt?ref=different"]) {
+      const fresh = await request(other, host, "GET", nextHeaders);
+      assert.equal(fresh.status, 308);
+      assert.equal(fresh.location, site + other);
+      checked++;
+    }
+    const retry = await request(path, host, "GET", nextHeaders);
     assert.equal(retry.status, 307);
     assert.equal(retry.location, site + path + (path.includes("?") ? "&" : "?") + "_jb_move=1");
     assert.match(retry.headers["set-cookie"][0], /Max-Age=0/);

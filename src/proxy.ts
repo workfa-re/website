@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { appOrigin, shortDomain, shortLinks, websiteOrigin } from "./config/domains";
 
@@ -48,10 +49,14 @@ export function proxy(request: NextRequest) {
 
     // A cached 308 from jobbridge.app back to workfa.re can bounce a browser
     // straight back here. On a quick return, use a fresh URL for that page.
-    // The short-lived flag is host-only and contains no user or URL data.
+    // A different link opened immediately afterwards still gets a clean URL.
+    // Keep only a short fingerprint for five seconds, never the URL itself.
     const flag = "__Host-jb-move";
     const navigation = legacy && request.method === "GET" && request.headers.get("sec-fetch-mode") === "navigate";
-    const retry = navigation && request.cookies.get(flag)?.value === "1";
+    const fingerprint = navigation
+        ? createHash("sha256").update(destination.href).digest("hex").slice(0, 16)
+        : "";
+    const retry = navigation && request.cookies.get(flag)?.value === fingerprint;
     if (retry) destination.search += (destination.search ? "&" : "?") + "_jb_move=1";
 
     const response = NextResponse.redirect(destination, {
@@ -59,7 +64,7 @@ export function proxy(request: NextRequest) {
         headers: { "Cache-Control": "private, no-store" },
     });
     if (navigation) {
-        response.cookies.set(flag, "1", {
+        response.cookies.set(flag, fingerprint, {
             path: "/", maxAge: retry ? 0 : 5, secure: true, httpOnly: true, sameSite: "lax",
         });
     }
