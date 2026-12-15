@@ -1,5 +1,5 @@
-import { socialPreview } from "@/config/brand";
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { pageMeta } from "@/lib/page-meta";
 import { ContactPage } from "@/components/contact/ContactPage";
 import { contactDepartments } from "@/config/contact";
 import { siteConfig } from "@/config/site";
@@ -7,36 +7,16 @@ import { serializeJsonLd } from "@/lib/json-ld";
 
 const path = "/kontakt";
 const pageUrl = `${siteConfig.url}${path}`;
-const title = `Kontakt | ${siteConfig.name}`;
-const description = "Kontakt zu JobBridge: die passenden E-Mail-Adressen für allgemeine Fragen, Support, Presse und Datenschutz.";
+const description = "Du hast Fragen zu einem Job oder deinem Konto? Hier erreichst du das JobBridge-Team für Support, Presse, Zusammenarbeit und Datenschutz.";
 
-export const metadata: Metadata = {
-    title: "Kontakt",
-    description,
-    alternates: {
-        canonical: path,
-    },
-    openGraph: {
-        title,
-        description,
-        url: path,
-        type: "website",
-        images: [socialPreview],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [socialPreview.url],
-    },
-};
+export const metadata = pageMeta(path, "Kontakt", description);
 
 const contactPageJsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: title,
+    name: `Kontakt | ${siteConfig.name}`,
     description,
     inLanguage: "de-DE",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
@@ -57,6 +37,7 @@ const contactPageJsonLd = {
 export default function KontaktPage() {
     return (
         <>
+            <Breadcrumbs trail={[{ name: "Kontakt", path }]} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactPageJsonLd) }}

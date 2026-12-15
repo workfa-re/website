@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Image from "next/image";
 import { Hero } from "@/components/ui/animated-hero";
 import { ArrowRight } from "lucide-react";
@@ -6,19 +6,32 @@ import { siteConfig } from "@/config/site";
 import { FeatureSections } from "@/components/FeatureSections";
 import { serializeJsonLd } from "@/lib/json-ld";
 
-export const metadata: Metadata = {
-    title: { absolute: `${siteConfig.defaultTitle} | ${siteConfig.name}` },
+const title = `${siteConfig.name} – ${siteConfig.defaultTitle}`;
+export const metadata = pageMeta("/", title, siteConfig.defaultDescription);
+
+const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    alternateName: new URL(siteConfig.url).hostname,
+    url: siteConfig.url,
     description: siteConfig.defaultDescription,
-    alternates: { canonical: "/" },
+    inLanguage: "de-DE",
+    publisher: {
+        "@id": `${siteConfig.url}/#organization`,
+    },
 };
+
 const page = {
     "@context": "https://schema.org", "@type": "WebPage", "@id": `${siteConfig.url}/#webpage`,
-    name: siteConfig.defaultTitle, description: siteConfig.defaultDescription, url: siteConfig.url, inLanguage: "de-DE",
+    name: title, description: siteConfig.defaultDescription, url: siteConfig.url, inLanguage: "de-DE",
     isPartOf: { "@id": `${siteConfig.url}/#website` }, about: { "@id": `${siteConfig.url}/#organization` },
 };
 
 export default function Home() {
     return <div className="landing">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(page) }} />
         <Hero />
         <section className="walkthrough wrap" id="how-it-works" aria-labelledby="ablauf">

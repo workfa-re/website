@@ -3,12 +3,11 @@ import { socialPreview } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { getInsightAbsoluteUrl, type Insight } from "@/content/insights";
 import type { TeamMember } from "@/content/team";
+import { pageTitle } from "@/lib/page-meta";
 
 export function createTeamProfileMetadata(member: TeamMember): Metadata {
     const role = member.profileRole ?? member.role;
-    const title = role.includes(siteConfig.name)
-        ? `${member.displayName} – ${role}`
-        : [member.displayName, member.profilePending ? "" : role, siteConfig.name].filter(Boolean).join(" | ");
+    const title = pageTitle(member.profilePending ? member.displayName : `${member.displayName} – ${role}`);
     const photo = member.profileImage;
     const image = photo ? { url: photo.src, alt: photo.alt } : socialPreview;
     const preview = member.slug === "rezan"
@@ -20,7 +19,7 @@ export function createTeamProfileMetadata(member: TeamMember): Metadata {
         ...(member.profilePending ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),
         title: { absolute: title },
         description: member.description,
-        alternates: { canonical: member.profilePath },
+        alternates: { canonical: member.profilePath, types: { "application/rss+xml": "/feed.xml" } },
         openGraph: {
             ...metadata,
             url: member.profilePath,

@@ -57,7 +57,7 @@ export const teamMembers = [
         role: "Gründer von JobBridge",
         profileRole: "Gründer und Entwickler von JobBridge",
         description:
-            "Rezan Yalcin ist Gründer und Entwickler von JobBridge. Für seine digitale Taschengeldbörse erhielt er bei Jugend forscht 2026 den 4. Preis im Fachgebiet Arbeitswelt.",
+            "Rezan Yalcin gründete JobBridge in Rheinbach. Seine digitale Taschengeldbörse gewann bei Jugend forscht 2026 den 4. Preis im Fachgebiet Arbeitswelt.",
         profileIntro:
             "Als Rezan in Rheinbach einen Taschengeldjob suchte, wollte er auf einen Blick sehen, wer in seiner Nähe Hilfe brauchte. Also programmierte er JobBridge, eine digitale Taschengeldbörse.",
         pressBio:
@@ -171,7 +171,7 @@ export const teamMembers = [
         displayName: "Metin Yalcin",
         shortName: "Metin",
         role: "Geschäftsführer",
-        description: "Metin Yalcin ist Geschäftsführer von JobBridge.",
+        description: "Metin Yalcin führt die Geschäfte von JobBridge und ist Ansprechpartner für alle, die mit JobBridge zusammenarbeiten möchten.",
         profileIntro: "Metin führt die Geschäfte von JobBridge. Er ist dein Ansprechpartner, wenn du mit JobBridge zusammenarbeiten möchtest.",
         location: "",
         profilePath: "/team/metin-yalcin",
@@ -196,7 +196,7 @@ export const teamMembers = [
         shortName: "Tim",
         role: "Produktentwicklung",
         description:
-            "Tim unterstützt die Produktentwicklung bei JobBridge. Er testet einfache Bedienabläufe, dokumentiert Fehler und gibt Rückmeldungen zur Nutzerfreundlichkeit.",
+            "Tim Lohmeier testet, wie sich JobBridge bedienen lässt. Er meldet Fehler und zeigt dem Produktteam, wo Abläufe einfacher werden können.",
         profileIntro:
             "Tim testet JobBridge aus Sicht der Menschen, die die Plattform nutzen. Wenn ein Schritt unverständlich ist oder etwas nicht funktioniert, dokumentiert er das für das Produktteam.",
         location: "Rheinbach, Deutschland",

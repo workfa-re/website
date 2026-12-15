@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -7,10 +8,11 @@ import { JobCategory } from "@/components/JobCategory";
 import { pageMeta } from "@/lib/page-meta";
 
 export const metadata = pageMeta("/plattform", "So funktioniert JobBridge",
-    "So findest du einen Job in deiner Nähe oder bietest selbst einen an. Erfahre, wie ihr euch im Chat absprecht, und entdecke alle neun Jobkategorien.");
+    "Gassigehen, Nachhilfe oder Gartenarbeit? So findest du einen Taschengeldjob oder bietest einen an. Zeit, Treffpunkt und Bezahlung klärt ihr im Chat.");
 
 export default function PlattformPage() {
     return <div className="wrap page platform">
+        <Breadcrumbs trail={[{ name: "So funktioniert JobBridge", path: "/plattform" }]} />
         <h1 id="start">So funktioniert JobBridge</h1>
         <div className="roles">
             <section id="job-finden" tabIndex={-1} aria-labelledby="job-suchen">

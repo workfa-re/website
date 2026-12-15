@@ -1,77 +1,34 @@
+import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { allInsights, getInsightPath } from "@/content/insights";
-import { teamMembers } from "@/content/team";
+import { allInsights, getInsightAbsoluteUrl } from "@/content/insights";
+import { teamMembers, type TeamMember } from "@/content/team";
+import { staticPagePaths } from "@/lib/static-pages";
 
+const absolute = (path: string) => new URL(path, siteConfig.url).href;
+
+// Discover routes once during the Next build. Never use a deploy timestamp
+// or an external publisher's publication date as our page's last modification.
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = siteConfig.url;
-    // Omit lastmod where no editorial modification date is recorded. A build date
-    // or the original date of an external source is not this page's update date.
-    const staticRoutes = [
-        {
-            url: baseUrl,
-            changeFrequency: "weekly",
-            priority: 1.0,
-        },
-        {
-            url: `${baseUrl}/plattform`,
-            changeFrequency: "monthly",
-            priority: 0.75,
-        },
-        {
-            url: `${baseUrl}/impressum`,
-            changeFrequency: "yearly",
-            priority: 0.2,
-        },
-        {
-            url: `${baseUrl}/datenschutz`,
-            changeFrequency: "yearly",
-            priority: 0.2,
-        },
-        {
-            url: `${baseUrl}/sicherheit`,
-            changeFrequency: "monthly",
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/eltern`,
-            changeFrequency: "monthly",
-            priority: 0.1,
-        },
-        {
-            url: `${baseUrl}/einblicke`,
-            changeFrequency: "weekly",
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/einblicke/alle`,
-            changeFrequency: "weekly",
-            priority: 0.58,
-        },
-        {
-            url: `${baseUrl}/einblicke/ueber-uns`,
-            changeFrequency: "monthly",
-            priority: 0.54,
-        },
-        {
-            url: `${baseUrl}/kontakt`,
-            changeFrequency: "monthly",
-            priority: 0.4,
-        },
-    ] satisfies MetadataRoute.Sitemap;
+    const profiles: readonly TeamMember[] = teamMembers;
+    const pages = staticPagePaths(join(process.cwd(), "src/app"))
+        .filter(path => !profiles.some(member => member.profilePath === path))
+        .map(path => ({
+            url: absolute(path),
+            images: path === "/" ? [absolute("/photos/garten.jpg")] : undefined,
+        }));
 
-    const insightRoutes = allInsights.map((insight) => ({
-        url: `${baseUrl}${getInsightPath(insight)}`,
-        ...(insight.kind === "own" ? { lastModified: new Date(insight.updatedAt) } : {}),
-        changeFrequency: "monthly" as const,
-        priority: "featured" in insight && insight.featured ? 0.72 : 0.55,
+    const insights = allInsights.map(post => ({
+        url: getInsightAbsoluteUrl(post),
+        lastModified: post.kind === "own" ? post.updatedAt : undefined,
+        images: post.image && (post.kind === "external" || !post.image.previewOnly)
+            ? [absolute(post.image.src)] : undefined,
     }));
 
-    const teamRoutes = teamMembers.filter(member => !("profilePending" in member && member.profilePending)).map((member) => ({
-        url: `${baseUrl}${member.profilePath}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.45,
+    const team = profiles.filter(member => !member.profilePending).map(member => ({
+        url: absolute(member.profilePath),
+        images: member.profileImage ? [absolute(member.profileImage.src)] : undefined,
     }));
 
-    return [...staticRoutes, ...insightRoutes, ...teamRoutes];
+    return [...pages, ...insights, ...team];
 }

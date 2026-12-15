@@ -1,42 +1,24 @@
-import { socialPreview } from "@/config/brand";
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { pageMeta, pageTitle } from "@/lib/page-meta";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { allInsights, getInsightAbsoluteUrl, insightsPage } from "@/content/insights";
 import { siteConfig } from "@/config/site";
 import { serializeJsonLd } from "@/lib/json-ld";
 
-export const metadata: Metadata = {
-    title: "Alle Einblicke",
-    description:
-        "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
-    alternates: {
-        canonical: `${insightsPage.path}/alle`,
-    },
-    openGraph: {
-        title: `Alle Einblicke | ${siteConfig.name}`,
-        description:
-            "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
-        url: `${insightsPage.path}/alle`,
-        type: "website",
-        images: [socialPreview],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: `Alle Einblicke | ${siteConfig.name}`,
-        description:
-            "Alle JobBridge-Einblicke an einem Ort: eigene Beiträge, Medienberichte und Hintergründe zur Plattform.",
-        images: [socialPreview.url],
-    },
-};
+const path = `${insightsPage.path}/alle`;
+const label = "Alle Beiträge";
+const description = "Stöbere im Archiv von JobBridge. Hier findest du alle Beiträge des Teams, Interviews und Presseberichte in zeitlicher Reihenfolge.";
+export const metadata = pageMeta(path, label, description);
 
 const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": `${siteConfig.url}${insightsPage.path}/alle#collection`,
-    url: `${siteConfig.url}${insightsPage.path}/alle`,
-    name: `Alle Einblicke | ${siteConfig.name}`,
-    description: metadata.description,
+    "@id": `${siteConfig.url}${path}#collection`,
+    url: `${siteConfig.url}${path}`,
+    name: pageTitle(label),
+    description,
     inLanguage: "de-DE",
+    isPartOf: { "@id": `${siteConfig.url}${insightsPage.path}#collection` },
     hasPart: allInsights.map((insight) => ({
         "@type": insight.kind === "external" ? "CreativeWork" : insight.newsEligible ? "NewsArticle" : "BlogPosting",
         name: insight.title,
@@ -49,6 +31,7 @@ const collectionJsonLd = {
 export default function AllInsightsPage() {
     return (
         <>
+            <Breadcrumbs trail={[{ name: "Einblicke", path: "/einblicke" }, { name: "Alle Beiträge", path }]} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionJsonLd) }}

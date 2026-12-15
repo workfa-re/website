@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LegalPageLayout, LegalSection } from "@/components/legal/LegalPageLayout";
 import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/page-meta";
@@ -7,6 +8,7 @@ export const metadata = pageMeta("/datenschutz", "Datenschutz",
 
 export default function DatenschutzPage() {
     return <LegalPageLayout title="Datenschutz">
+        <Breadcrumbs trail={[{ name: "Datenschutz", path: "/datenschutz" }]} />
         <p id="geltungsbereich">Diese Hinweise gelten für jobbridge.app. Für Ihr Konto und Ihre Jobs gelten die <a href={`${siteConfig.appUrl}/legal/datenschutz`}>Datenschutzhinweise der Web-App</a>.</p>
         <LegalSection id="verantwortlicher" title="Wer ist verantwortlich?">
             <address>

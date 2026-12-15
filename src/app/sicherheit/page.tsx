@@ -1,33 +1,13 @@
-import { socialPreview } from "@/config/brand";
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SafetyPage } from "@/components/safety/SafetyPage";
-import { siteConfig } from "@/config/site";
+import { pageMeta } from "@/lib/page-meta";
 
-const path = "/sicherheit";
-const title = `Sicherheit | ${siteConfig.name}`;
-const description = "Sicherheit bei JobBridge: Orientierung für Jugendliche, Eltern und Auftraggeber, eine Checkliste vor dem Job und der Weg zur passenden Kontaktperson.";
-
-export const metadata: Metadata = {
-    title: "Sicherheit",
-    description,
-    alternates: {
-        canonical: path,
-    },
-    openGraph: {
-        title,
-        description,
-        url: path,
-        type: "website",
-        images: [socialPreview],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [socialPreview.url],
-    },
-};
+export const metadata = pageMeta("/sicherheit", "Sicherheit und Hilfe",
+    "Was sollst du vor dem ersten Treffen klären? Mit der Checkliste bereitest du dich auf deinen Job vor und erfährst, wo du bei Problemen Hilfe bekommst.");
 
 export default function SicherheitPage() {
-    return <SafetyPage />;
+    return <>
+        <Breadcrumbs trail={[{ name: "Sicherheit und Hilfe", path: "/sicherheit" }]} />
+        <SafetyPage />
+    </>;
 }

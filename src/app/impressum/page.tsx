@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LegalPageLayout, LegalSection } from "@/components/legal/LegalPageLayout";
 import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/page-meta";
@@ -7,6 +8,7 @@ export const metadata = pageMeta("/impressum", "Impressum",
 
 export default function ImpressumPage() {
     return <LegalPageLayout title="Impressum">
+        <Breadcrumbs trail={[{ name: "Impressum", path: "/impressum" }]} />
         <LegalSection id="anbieter" title="Anbieter und redaktionell verantwortlich">
             <address>
                 Rezan Aaron Yalcin<br/>

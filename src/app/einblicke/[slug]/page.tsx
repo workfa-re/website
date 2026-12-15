@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { socialPreview } from "@/config/brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ import {
 } from "@/content/insights";
 import { getTeamMember } from "@/content/team";
 import { siteConfig } from "@/config/site";
-import { pageTitle } from "@/lib/page-meta";
+import { pageMeta, pageTitle } from "@/lib/page-meta";
 import { serializeJsonLd } from "@/lib/json-ld";
 
 type InsightArticleRouteProps = {
@@ -34,7 +35,7 @@ export function generateStaticParams() {
 function getOwnInsightMetadata(article: OwnInsight): Metadata {
     const author = getTeamMember(article.authorSlug);
     const path = getInsightCanonicalPath(article);
-    const title = pageTitle(article.title);
+    const title = pageTitle(article.searchTitle ?? article.title);
     const previewImage = article.image ? { url: article.image.src, alt: article.image.alt } : socialPreview;
 
     return {
@@ -52,6 +53,8 @@ function getOwnInsightMetadata(article: OwnInsight): Metadata {
         },
         openGraph: {
             title,
+            locale: "de_DE",
+            siteName: siteConfig.name,
             description: article.description,
             url: path,
             type: "article",
@@ -72,30 +75,13 @@ function getOwnInsightMetadata(article: OwnInsight): Metadata {
 
 function getExternalInsightMetadata(insight: ExternalInsight): Metadata {
     const path = getInsightCanonicalPath(insight);
-    const title = pageTitle(insight.title);
-    const previewImage = insight.image ? { url: insight.image.src, alt: insight.image.alt } : socialPreview;
-
+    const metadata = pageMeta(path, insight.searchTitle ?? insight.title, insight.excerpt);
+    if (!insight.image) return metadata;
+    const { src, alt } = insight.image;
     return {
-        title: { absolute: title },
-        description: insight.excerpt,
-        alternates: {
-            canonical: path,
-            types: { "application/rss+xml": "/feed.xml" },
-        },
-        openGraph: {
-            title,
-            description: insight.excerpt,
-            url: path,
-            // This is our source reference page, not the external publisher's article.
-            type: "website",
-            images: [previewImage],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title,
-            description: insight.excerpt,
-            images: [previewImage.url],
-        },
+        ...metadata,
+        openGraph: { ...metadata.openGraph, images: [{ url: src, alt }] },
+        twitter: { ...metadata.twitter, images: [{ url: src, alt }] },
     };
 }
 
@@ -118,15 +104,10 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
         notFound();
     }
 
-    const breadcrumbsJsonLd = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Startseite", item: siteConfig.url },
-            { "@type": "ListItem", position: 2, name: insightsPage.label, item: `${siteConfig.url}${insightsPage.path}` },
-            { "@type": "ListItem", position: 3, name: insight.title, item: getInsightAbsoluteUrl(insight) },
-        ],
-    };
+    const breadcrumbs = <Breadcrumbs trail={[
+        { name: insightsPage.label, path: insightsPage.path },
+        { name: insight.title, path: getInsightCanonicalPath(insight) },
+    ]} />;
 
     if (insight.kind === "external") {
         const insightUrl = getInsightAbsoluteUrl(insight);
@@ -136,7 +117,7 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
             "@type": "WebPage",
             "@id": `${insightUrl}#webpage`,
             url: insightUrl,
-            name: `${insight.title} | ${siteConfig.name}`,
+            name: pageTitle(insight.searchTitle ?? insight.title),
             description: insight.excerpt,
             inLanguage: "de-DE",
             isPartOf: {
@@ -175,10 +156,7 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: serializeJsonLd(externalJsonLd) }}
                 />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsJsonLd) }}
-                />
+                {breadcrumbs}
                 <ExternalInsightPage insight={insight} />
             </>
         );
@@ -187,7 +165,9 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
     const article = insight;
     const author = getTeamMember(article.authorSlug);
     const articleUrl = getInsightAbsoluteUrl(article);
-    const articleImageUrl = article.image?.src ? new URL(article.image.src, siteConfig.url).href : undefined;
+    const articleImageUrl = article.image && !article.image.previewOnly
+        ? new URL(article.image.src, siteConfig.url).href
+        : undefined;
 
     const articleJsonLd = {
         "@context": "https://schema.org",
@@ -221,10 +201,7 @@ export default async function InsightArticleRoute({ params }: InsightArticleRout
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
             />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsJsonLd) }}
-            />
+            {breadcrumbs}
             <InsightArticlePage article={article} />
         </>
     );

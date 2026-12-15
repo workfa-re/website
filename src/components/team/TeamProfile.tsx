@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, Instagram, Mail, MapPin, Play } from "lucide-react";
@@ -145,7 +146,14 @@ export function TeamProfile({ member }: { member: TeamMember }) {
     return (
         <article className={isFounder ? "founder" : "wrap profile"}>
             {!member.profilePending && (
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd(member, insights)) }} />
+                <>
+                    <Breadcrumbs trail={[
+                        { name: "Einblicke", path: "/einblicke" },
+                        { name: "Über uns", path: "/einblicke/ueber-uns" },
+                        { name: member.displayName, path: member.profilePath },
+                    ]} />
+                    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd(member, insights)) }} />
+                </>
             )}
             {isFounder ? <>
                 <FounderIntro member={member} toolbar={toolbar}>{intro}</FounderIntro>

@@ -47,56 +47,18 @@ export const metadata: Metadata = {
         email: false,
     },
     robots: {
-        index: true,
-        follow: true,
         googleBot: {
-            index: true,
-            follow: true,
             "max-video-preview": -1,
             "max-image-preview": "large",
             "max-snippet": -1,
         },
     },
-    openGraph: {
-        type: "website",
-        locale: "de_DE",
-        siteName: siteConfig.name,
-        title: `${siteConfig.name} – ${siteConfig.defaultTitle}`,
-        description: siteConfig.defaultDescription,
-        url: SITE_URL,
-        images: [
-            {
-                ...socialPreview,
-                type: "image/png",
-            },
-        ],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: `${siteConfig.name} – ${siteConfig.defaultTitle}`,
-        description: siteConfig.defaultDescription,
-        images: [socialPreview.url],
-    },
-    alternates: {
-        canonical: "/",
-    },
     icons: {
-        icon: "/brand/jobbridge-favicon-32.png",
+        icon: [
+            { url: "/brand/jobbridge-icon-192.png", sizes: "192x192", type: "image/png" },
+            { url: "/brand/jobbridge-favicon-32.png", sizes: "32x32", type: "image/png" },
+        ],
         apple: "/brand/jobbridge-apple-touch-icon.png",
-    },
-};
-
-const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
-    name: siteConfig.name,
-    alternateName: [`${siteConfig.name} Taschengeldbörse`, "Digitale Taschengeldbörse"],
-    url: SITE_URL,
-    description: siteConfig.defaultDescription,
-    inLanguage: "de-DE",
-    publisher: {
-        "@id": `${SITE_URL}/#organization`,
     },
 };
 
@@ -123,22 +85,13 @@ const organizationJsonLd = {
         "@type": "Country",
         name: "Deutschland",
     },
-    knowsAbout: [
-        "Taschengeldjobs",
-        "Jugendschutz",
-        "Sichere Jobvermittlung für Jugendliche",
-        "Digitale Taschengeldbörse",
-        "Taschengeldbörse",
-    ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="de" className={fontSans.variable}>
             <head>
-                {[websiteJsonLd, organizationJsonLd].map(data => (
-                    <script key={data["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />
-                ))}
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }} />
             </head>
             <body>
                 <a className="skip" href="#inhalt">Zum Inhalt</a>

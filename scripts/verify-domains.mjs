@@ -81,7 +81,7 @@ for (const host of ["www.jobbridge.app", "workfa.re", "www.workfa.re"]) {
   for (const path of ["/", "/kontakt?ref=qr&tag=1&tag=2", "/einblicke/a%2Fb?value=a%2Bb", "/robots.txt", "/sitemap.xml", "/og-image.png"]) {
     for (const method of ["GET", "HEAD"]) {
       const r = await request(path, host, method);
-      assert.equal(r.status, host === "www.jobbridge.app" ? 307 : 308, host + path);
+      assert.equal(r.status, 308, host + path);
       assert.equal(r.location, new URL(path, site).href);
       assert.match(r.headers["cache-control"], /no-store/);
       assert.equal(r.headers["set-cookie"], undefined);
@@ -92,6 +92,12 @@ for (const host of ["www.jobbridge.app", "workfa.re", "www.workfa.re"]) {
     assert.equal((await request("/kontakt", host, method)).location, undefined);
     checked++;
   }
+}
+for (const host of ["jobbridge.app", "www.jobbridge.app", "workfa.re", "www.workfa.re"]) {
+  const clean = await request("/einblicke/alle/?ref=qr&tag=a%2Bb", host);
+  assert.equal(clean.status, 308);
+  assert.equal(clean.location, site + "/einblicke/alle?ref=qr&tag=a%2Bb");
+  checked++;
 }
 for (const host of ["workfa.re", "www.workfa.re"]) {
   for (const path of ["/", "/kontakt?ref=qr&tag=a%2Bb&tag=2"]) {

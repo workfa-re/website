@@ -9,7 +9,9 @@ export function pageTitle(label: string): string {
 export function pageMeta(path: string, label: string, description: string): Metadata {
     const title = pageTitle(label);
     return {
-        title: { absolute: title }, description, alternates: { canonical: path },
+        title: { absolute: title },
+        description,
+        alternates: { canonical: path, types: { "application/rss+xml": "/feed.xml" } },
         openGraph: { type: "website", locale: "de_DE", siteName: siteConfig.name, title, description, url: path, images: [socialPreview] },
         twitter: { card: "summary_large_image", title, description, images: [socialPreview.url] },
     };

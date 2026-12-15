@@ -1,6 +1,6 @@
-# Workfare Website
+# JobBridge Website
 
-Öffentliche Website unter [workfa.re](https://workfa.re), entwickelt mit Next.js App Router, React, TypeScript und Tailwind CSS. Die Veröffentlichung erfolgt über Dokploy aus dem Repository [workfa-re/website](https://github.com/workfa-re/website).
+Öffentliche Website unter [jobbridge.app](https://jobbridge.app), entwickelt mit Next.js App Router, React, TypeScript und Tailwind CSS. Die Veröffentlichung erfolgt über Dokploy aus dem Repository [workfa-re/website](https://github.com/workfa-re/website).
 
 ## Lokal starten
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Danach ist die Website unter [localhost:3000](http://localhost:3000) erreichbar. Abhängigkeiten werden über `package.json` und `package-lock.json` gemeinsam verwaltet. Für den Produktionsbuild muss der Download der eingebundenen Google-Schriften erreichbar sein.
+Danach ist die Website unter [localhost:3000](http://localhost:3000) erreichbar. Abhängigkeiten werden über `package.json` und `package-lock.json` gemeinsam verwaltet. Die Schriften werden lokal ausgeliefert.
 
 ## Prüfen und Produktionsstand ansehen
 
@@ -40,7 +40,16 @@ Die Domainprüfung verwendet ausschließlich einen lokalen Server. Sie kontrolli
 - `scripts/`: vorhandene Prüfungen für Suchmaschinenangaben und Domainwechsel.
 - `docs/`: [Dateiinventur](docs/file-audit.md) und [Bildherkunft](docs/image-provenance.md).
 
-Die Website leitet `jobbridge.app`, `www.jobbridge.app` und `www.workfa.re` dauerhaft auf `https://workfa.re` weiter. Vorhandene historische Artikelpfade und Profilweiterleitungen bleiben erhalten. Die Anwendung und interne Dienste verwenden vorerst ihre bestehenden Adressen; deren Umstellung ist ein eigener Arbeitsschritt.
+Die öffentliche Website ist unter `https://jobbridge.app` erreichbar. `www.jobbridge.app`, `workfa.re` und `www.workfa.re` führen dauerhaft auf die entsprechende Seite der Hauptdomain. Die Web-App läuft unter `my.jobbridge.app`, Kurzlinks unter `jobbrid.ge`.
+
+## Seiten und Nachrichten veröffentlichen
+
+Neue öffentliche Seiten unter `src/app` erhalten mit `pageMeta(pfad, titel, beschreibung)` einen eigenen Titel, die kanonische Adresse und Vorschauen. Verlinke die Seite von mindestens einer erreichbaren Seite aus. Die [Sitemap](https://jobbridge.app/sitemap.xml) erfasst statische Seiten beim Build. Routen in `(unlisted)` brauchen zusätzlich eine Weiterleitung oder `noindex`. Neue dynamische Seitentypen liefern ihre konkreten Pfade wie Einblicke und Teamprofile aus ihrer Datenquelle. Unfertige Profile bleiben mit `profilePending` ausgeschlossen.
+
+1. Eigene Beiträge in `src/content/insights.ts` mit stabilem Slug, Kurzcode, öffentlichem Autor und datierten Zeitstempeln samt Zeitzone ergänzen. `updatedAt` anfangs auf `publishedAt` setzen und nur bei inhaltlichen Änderungen anpassen. Entwürfe und zukünftige Veröffentlichungen gehören noch nicht in die Produktionsdaten.
+2. Für Nachrichten `newsEligible: true` und ein passendes Bild mit Alternativtext verwenden. `previewOnly` kennzeichnet reine Vorschaugrafiken. `searchTitle` kann die Seitenüberschrift für Suche und Linkvorschau kompakter formulieren. Originaltitel externer Quellen bleiben im Artikel und im Feed erhalten.
+3. `npm run build` prüft die Inhaltsdaten und gleicht die erzeugten HTML-Seiten samt Metadaten und internen Links mit der Sitemap ab. Nach dem Deployment stehen neue Beiträge in Archiv, [RSS](https://jobbridge.app/feed.xml) und Sitemap. Die [Artikel-Sitemap](https://jobbridge.app/news-sitemap.xml) enthält eigene Beiträge. Nur freigegebene Nachrichten erhalten für 48 Stunden ab Erstveröffentlichung die [Google-News-Angaben](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap).
+4. Google ruft die gleichbleibenden Sitemap-Adressen wieder ab. In der [Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Ajobbridge.app) lassen sich Abrufe und über die URL-Prüfung der Indexstatus einzelner Seiten kontrollieren. Die frühere Dokumentation zu `workfa.re` ist historisch.
 
 Änderungen werden lokal geprüft und anschließend bewusst über Git veröffentlicht. Ein lokaler Build oder ein bearbeiteter Dateistand veröffentlicht die Website noch nicht. Der Microsoft-Chat benötigt außerdem die passende Domainfreigabe im externen Dienst; eine Quelltextänderung allein richtet diese nicht ein.
 

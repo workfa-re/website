@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run seo:verify && next build && node scripts/verify-built-seo.mjs",
     "start": "next start",
     "lint": "eslint",
     "seo:verify": "node scripts/verify-seo.mjs",
@@ -33,6 +33,7 @@
     "baseline-browser-mapping": "^2.11.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jiti": "2.6.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

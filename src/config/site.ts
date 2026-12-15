@@ -13,7 +13,7 @@ export const siteConfig = {
     supportEmail: "support@jobbridge.team",
     privacyEmail: "datenschutz@jobbridge.team",
     defaultTitle: "Taschengeldjobs in deiner Nähe",
-    defaultDescription: "Finde einen Taschengeldjob in deiner Nähe oder biete selbst einen Job an. Vereinbart gemeinsam, was zu tun ist, wie lange es dauert und was es dafür gibt.",
+    defaultDescription: "Finde mit 14 bis 20 Jahren einen Taschengeldjob in deiner Nähe. Du brauchst Hilfe im Garten oder beim Einkauf? Biete auf JobBridge einen Job an.",
 } as const;
 
 export const mainNavItems = [

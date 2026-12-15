@@ -183,6 +183,7 @@
 .press-story .glass-button { font-size:1.01rem; min-height:52px; gap:14px; padding-inline:23px; margin-top:26px; }
 .source-author { margin-top:16px; color:var(--subtle); }
 .story-photo { border-radius:clamp(18px,2vw,26px); }
+.story-head:not(.press-story) .story-photo { margin-top:32px; }
 .archive-link { margin-top:clamp(36px,5vw,74px); }
 @media (max-width:859px) {
     .front-page,.press-story { grid-template-columns:minmax(0,1fr); gap:32px; }

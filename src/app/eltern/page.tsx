@@ -1,13 +1,15 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { pageMeta } from "@/lib/page-meta";
 
-export const metadata = pageMeta("/eltern", "Für Eltern",
-    "Was deine Zustimmung bei JobBridge bedeutet und wie ihr euch gemeinsam auf den ersten Job vorbereitet.");
+export const metadata = pageMeta("/eltern", "Zustimmung der Eltern",
+    "Dein Kind möchte sich mit 14 bis 17 Jahren auf einen Taschengeldjob bewerben? So gibst du deine Zustimmung und bereitest mit ihm das erste Treffen vor.");
 
 export default function Parents() {
     return <article className="wrap page guide">
+        <Breadcrumbs trail={[{ name: "Für Eltern", path: "/eltern" }]} />
         <header className="guide-intro">
             <div>
                 <h1>Was gebe ich als Elternteil frei?</h1>

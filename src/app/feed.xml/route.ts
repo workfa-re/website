@@ -39,7 +39,7 @@ ${items}
         {
             headers: {
                 "Content-Type": "application/rss+xml; charset=utf-8",
-                "Cache-Control": "public, max-age=1800, stale-while-revalidate=86400",
+                "Cache-Control": "public, max-age=0, must-revalidate",
             },
         },
     );
