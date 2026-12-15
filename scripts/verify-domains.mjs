@@ -151,6 +151,14 @@ for (const path of pages) {
   const canonical = text.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(new URL(canonical).href, new URL(path, site).href, path);
   assert(!text.includes("https://app.workfa.re"), path);
+  const footer = text.match(/<footer\b[^>]*class="site-foot"[^>]*>(.*?)<\/footer>/s)?.[1];
+  assert(footer, "missing footer on " + path);
+  const about = footer.match(/<nav aria-label="Über JobBridge">(.*?)<\/nav>/s)?.[1];
+  assert(about, "missing website links on " + path);
+  assert.deepEqual([...about.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, label]) => [href, label]), [
+    ["/einblicke/ueber-uns", "Über uns"], ["/kontakt", "Kontakt"], ["/einblicke", "Einblicke"],
+  ], "footer links on " + path);
+  checked++;
   if (text.includes('class="article-actions ') || text.includes('class="between profile-tools"')) {
     const url = text.match(/<button [^>]*title="(https:\/\/jobbrid\.ge\/[a-z0-9-]+)"[^>]*>.*?Link kopieren<\/span>/s)?.[1];
     assert(url, "missing share link on " + path);
@@ -165,7 +173,12 @@ for (const path of pages) {
     assert(intro, "missing homepage intro");
     assert.equal(intro.match(/<(?:a|button)\b/g)?.length, 1, "one primary action above the cards");
     assert(intro.includes(`href="${app}"`), "intro opens the platform");
-    assert(text.includes('href="/plattform#kategorien"'), "missing direct path to job categories");
+    const steps = text.match(/<section [^>]*id="how-it-works"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert(steps, "missing walkthrough");
+    assert.match(steps, /<a [^>]*href="\/plattform"[^>]*>Mehr erfahren\b/, "open the guide from the beginning");
+    const audiences = text.match(/<section [^>]*id="fuer-wen"[^>]*>(.*?)<\/section>/s)?.[1];
+    assert(audiences?.includes("JobBridge bringt euch zusammen."), "explain how the two sides meet");
+    assert(!/<(?:a|button)\b/.test(audiences), "avoid duplicate actions in the audience section");
     const deck = text.match(/<div [^>]*data-hero-visual[^>]*>(.*?)<\/section>/s)?.[1];
     assert(deck?.includes("data-hero-card") && !/<a\b/.test(deck), "example cards must be link-free");
     assert(!deck.includes("Beispiel"), "category labels on the job cards");
@@ -182,7 +195,7 @@ for (const path of pages) {
   }
   if (path === "/plattform") {
     for (const role of ["job-finden", "job-anbieten"]) {
-      assert(text.includes(`id="${role}"`), "missing homepage target " + role);
+      assert(text.includes(`id="${role}"`), "missing role anchor " + role);
     }
     const categories = [...text.matchAll(/<li [^>]*id="kategorie-([a-z_]+)"[^>]*>(.*?)<\/li>/gs)];
     assert(text.includes('id="kategorien"'), "missing category overview");

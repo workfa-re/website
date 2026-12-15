@@ -1,11 +1,11 @@
 .platform h1 { scroll-margin-top:var(--section); font-size:clamp(2.25rem,5vw,4.35rem); }
-.roles { margin-top:clamp(10px,1.9vw,30px); }
+.roles { margin-top:clamp(12px,1.6vw,22px); }
 .roles section {
     display:grid;
-    grid-template-columns:clamp(124px,15%,178px) 1fr auto;
+    grid-template-columns:clamp(110px,12%,146px) minmax(0,1fr) auto;
     gap:10px clamp(28px,4.4vw,70px);
     align-items:center;
-    padding:clamp(28px,3vw,44px) 0;
+    padding:clamp(24px,2.1vw,34px) 0;
 }
 .roles section + section { border-top:1px solid var(--line); }
 .roles img { width:100%; height:auto; grid-row:1/3; }
@@ -13,21 +13,26 @@
 .roles p {
     grid-column:2;
     align-self:start;
-    max-width:57ch;
+    max-width:64ch;
     color:#364d63;
     font-size:clamp(1.025rem,1.33vw,1.14rem);
     line-height:1.55;
 }
 .roles .glass-button { grid-column:3; grid-row:1/3; min-width:188px; color:var(--deep); }
 .roles section:target h2 { color:var(--blue); }
+@media (min-width:901px) {
+    .roles section:last-child { grid-template-columns:clamp(110px,12%,146px) minmax(0,1fr); }
+}
 @media (max-width:900px) {
-    .roles section { grid-template-columns:20% 1fr; gap:10px 6%; }
-    .roles img { grid-row:1/4; }
+    .roles section { grid-template-columns:20% minmax(0,1fr); gap:10px 6%; }
     .roles .glass-button { grid-area:3/2; justify-self:start; margin-top:10px; min-height:48px; }
+}
+@media (min-width:601px) and (max-width:900px) {
+    .roles section:has(.glass-button) img { grid-row:1/4; }
 }
 @media (max-width:600px) {
     .platform h1 { font-size:clamp(2.1rem,9.3vw,3rem); max-width:14ch; }
-    .roles section { grid-template-columns:1fr 23%; gap:14px 4%; }
+    .roles section { grid-template-columns:minmax(0,1fr) 22%; gap:10px 4%; }
     .roles img { grid-area:1/2; }
     .roles h2 { grid-area:1/1; align-self:center; font-size:clamp(1.5rem,5.9vw,1.9rem); }
     .roles p { grid-column:1/-1; }

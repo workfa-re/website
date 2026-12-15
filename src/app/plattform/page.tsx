@@ -7,7 +7,7 @@ import { JobCategory } from "@/components/JobCategory";
 import { pageMeta } from "@/lib/page-meta";
 
 export const metadata = pageMeta("/plattform", "So funktioniert JobBridge",
-    "Wie du einen Job in deiner Nähe findest oder selbst einen Job anbietest. Entdecke die neun Kategorien von Gartenarbeit bis Nachhilfe.");
+    "So findest du einen Job in deiner Nähe oder bietest selbst einen an. Erfahre, wie ihr euch im Chat absprecht, und entdecke alle neun Jobkategorien.");
 
 export default function PlattformPage() {
     return <div className="wrap page platform">
@@ -16,14 +16,19 @@ export default function PlattformPage() {
             <section id="job-finden" tabIndex={-1} aria-labelledby="job-suchen">
                 <Image src="/illustrations/jobsuche.svg" width={170} height={130} alt="" unoptimized />
                 <h2 id="job-suchen">Ich suche einen Job</h2>
-                <p>Mit 14 bis 20 Jahren kannst du dich auf Jobs in deiner Nähe bewerben. Unter 18 brauchst du die <Link href="/eltern">Zustimmung deiner Eltern</Link>.</p>
+                <p>Mit 14 bis 20 Jahren kannst du dich mit einer kurzen Nachricht bewerben. Unter 18 brauchst du dafür die <Link href="/eltern">Zustimmung deiner Eltern</Link>.</p>
                 <a className="glass-button" href={appLinks.jobs}>Zur Jobsuche <ArrowUpRight size={18} aria-hidden="true"/></a>
             </section>
             <section id="job-anbieten" tabIndex={-1} aria-labelledby="job-angebot">
                 <Image src="/illustrations/jobangebot.svg" width={170} height={130} alt="" unoptimized />
                 <h2 id="job-angebot">Ich biete einen Job an</h2>
-                <p>Ab 18 kannst du privat, für einen Verein oder ein Unternehmen einen Job einstellen. Beschreibe die Aufgabe, die Dauer und die Bezahlung.</p>
+                <p>Ab 18 kannst du privat, für einen Verein oder ein Unternehmen einen Job anbieten. Beschreibe, wobei du Hilfe brauchst, wie lange es dauert und was du bezahlst.</p>
                 <a className="glass-button" href={appLinks.offer}>Job einstellen <ArrowUpRight size={18} aria-hidden="true"/></a>
+            </section>
+            <section aria-labelledby="absprache">
+                <Image src="/illustrations/absprache.svg" width={170} height={130} alt="" unoptimized />
+                <h2 id="absprache">Ihr entscheidet gemeinsam</h2>
+                <p>Mit der Bewerbung ist der Job erst einmal reserviert. Im Chat klärt ihr offene Fragen und vereinbart einen Termin, wenn es für euch beide passt.</p>
             </section>
         </div>
         <section className="catalog" id="kategorien" aria-labelledby="aufgaben">

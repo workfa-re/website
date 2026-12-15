@@ -11,10 +11,9 @@ export function Footer() {
                     <Wordmark />
                     <p>Taschengeldjobs in deiner Nähe.</p>
                 </div>
-                <nav aria-label="Team und Kontakt">
-                    {footerLinks.slice(0, 3).map(({href,label}) => href.includes("#")
-                        ? <a key={href} href={href}>{label}</a>
-                        : <Link key={href} href={href}>{label}</Link>)}
+                <nav aria-label="Über JobBridge">
+                    {footerLinks.about.map(({ href, label }) =>
+                        <Link key={href} href={href}>{label}</Link>)}
                 </nav>
                 <nav aria-label="Mein Konto">
                     <a href={appLinks.signIn}>Anmelden <ArrowUpRight aria-hidden="true" size={16}/></a>
@@ -23,7 +22,7 @@ export function Footer() {
             </div>
             <div className="foot-end">
                 <span>© {new Date().getFullYear()} JobBridge</span>
-                <nav aria-label="Rechtliches">{footerLinks.slice(3).map(({href,label}) =>
+                <nav aria-label="Rechtliches">{footerLinks.legal.map(({ href, label }) =>
                     <Link key={href} href={href}>{label}</Link>)}</nav>
             </div>
         </div>

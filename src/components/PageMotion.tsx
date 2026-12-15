@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useReducedMotionPreference } from "@/lib/useReducedMotionPreference";
 
 const sections = [
-    ".walkthrough > div", ".family-band", "#so-gehts", ".roles > section",
+    ".walkthrough > div", "#fuer-wen", ".family-band", "#so-gehts", ".roles > section",
     ".catalog > h2", ".job-category", ".guide-text > section", ".job-check li",
     ".note", ".contact-grid section", ".chat-line", ".story-card", ".story-photo",
     ".people > li", ".origin", ".award", ".written", ".legal-text section",

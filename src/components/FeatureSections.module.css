@@ -1,69 +1,74 @@
-.features {
-    position: relative;
-    width: 100%;
+.audiences {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24% minmax(0, 1fr);
+    grid-template-areas: "seeker bridge provider";
+    align-items: center;
+    gap: clamp(16px, 2.8vw, 40px);
+    padding-block: clamp(72px, 7.8vw, 118px);
+    text-align: center;
 }
-.audienceSection {
-    padding-inline: 20px;
-    scroll-margin-top: 32px;
+.seeker { grid-area: seeker; }
+.provider { grid-area: provider; }
+.audiences h3 {
+    font-size: clamp(2.2rem, 4.7vw, 4.25rem);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -.055em;
 }
-.audienceSection { padding-block: 80px 88px; }
-.audienceComposition { width: 100%; max-width: 78rem; margin-inline: auto; }
-.audienceComposition { --audience-size: clamp(3rem, 9.5vw, 4.4rem); display: grid; grid-template-columns: minmax(0, 1fr); }
-.audienceSide > a { margin: 12px auto 0; font-size: 1.04rem; }
-.audienceSide { min-width: 0; text-align: center; }
-.helpSide { grid-row: 3; }
-.audienceTitle {
-    font-size: var(--audience-size);
-    color: var(--blue);
-    font-weight: 645;
-    line-height: 1.07;
-    letter-spacing: -.058em;
-}
-.lineMask { display: block; overflow: clip; padding-bottom: .08em; margin-bottom: -.08em; }
-.lineMask > span { display: block; }
-.quiet { color: var(--ink); }
-.audienceDescription {
-    max-width: 28ch;
+.audiences h3 span { display: block; color: var(--blue); }
+.audiences p {
+    max-width: 33ch;
     margin: 20px auto 0;
+    font-size: clamp(1rem, 1.32vw, 1.125rem);
+    line-height: 1.55;
     color: var(--subtle);
-    font-size: 1rem;
-    line-height: 1.7;
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 .connection {
-    position: relative;
+    grid-area: bridge;
     display: grid;
-    place-items: center;
-    grid-row: 2;
+    justify-items: center;
+    gap: 14px;
+}
+.connection h2 {
+    max-width: 17ch;
+    font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+    letter-spacing: -.034em;
+    font-weight: 625;
+    line-height: 1.18;
+}
+.bridge {
+    position: relative;
+    width: clamp(114px, 10.5vw, 152px);
+    aspect-ratio: 180 / 202;
+}
+.bridge img { position: relative; z-index: 1; width: 100%; }
+.bridge :global(.bridge-mark) {
+    position: absolute;
+    inset: auto 0 0;
     width: 100%;
-    height: 80px;
-    margin-block: 20px;
+    height: auto;
+    aspect-ratio: 617 / 372;
 }
-.bridge { position: relative; display: grid; place-items: center; width: 84px; height: 54px; border-radius: 100%; background: var(--paper); }
-.bridge img { width: 54px; height: auto; filter: brightness(0) saturate(100%) invert(27%) sepia(80%) saturate(3573%) hue-rotate(219deg); }
-@media (min-width: 640px) {
-    .audienceSection { padding-inline: 32px; }
-    .audienceComposition { --audience-size: clamp(3.8rem, 7vw, 6.4rem); }
-    .audienceDescription { font-size: 1.0625rem; }
+@media (max-width: 760px) {
+    .audiences {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "seeker" "bridge" "provider";
+        gap: clamp(28px, 7vw, 38px);
+        padding-block: clamp(50px, 11vw, 78px);
+    }
+    .audiences h3 { font-size: clamp(1.87rem, 8.25vw, 2.85rem); }
+    .audiences h3 span { display: inline; }
+    .audiences p { margin-top: 12px; max-width: 35ch; }
+    .connection { gap: 9px; }
+    .connection h2 { max-width: none; }
+    .bridge { width: 106px; }
 }
-@media (min-width: 768px) {
-    .audienceSection { padding-block: clamp(72px,8.5vw,135px); }
-    .audienceComposition { grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr); align-items: center; }
-    .audienceComposition { --audience-size: clamp(2.5rem, 5.6vw, 5.4rem); }
-    .helpSide { grid-row: 1; grid-column: 3; }
-    .audienceDescription { max-width: 25ch; }
-    .connection { grid-row: 1; grid-column: 2; align-self: start; height: calc(var(--audience-size) * 2.22); margin: 0; }
-    .bridge { width: 70px; }
-    .bridge img { width: 46px; }
-}
-@media (min-width: 1024px) {
-    .audienceSection { padding-inline: 40px; }
-    .audienceComposition { grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr); gap: 32px; }
-    .audienceComposition { --audience-size: clamp(3.3rem, 5.1vw, 4.85rem); }
-    .audienceDescription { font-size: 1.125rem; }
-    .bridge { width: 94px; }
-    .bridge img { width: 60px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    .audiences[data-entered] .seeker { --start: -16px; }
+    .audiences[data-entered] .provider { --start: 16px; }
+    .audiences[data-entered] :is(.seeker, .provider) {
+        animation: meet .6s cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+    @keyframes meet { from { translate: var(--start) 0; } }
 }

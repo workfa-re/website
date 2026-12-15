@@ -31,10 +31,10 @@ export default function Home() {
                 <h2 id="ablauf">So vereinbart ihr einen Job</h2>
                 <ol className="steps">
                     <li><h3>Ort prüfen</h3><p>Bei der Registrierung siehst du, ob JobBridge in deinem Ort verfügbar ist.</p></li>
-                    <li><h3>Aufgabe auswählen</h3><p>Schau dir an, wie lange der Job dauert und was du dafür bekommst.</p></li>
-                    <li><h3>Details klären</h3><p>Besprecht vor der Zusage, wann und wo ihr euch trefft und was du mitbringen sollst.</p></li>
+                    <li><h3>Aufgabe auswählen</h3><p>Passen Dauer und Bezahlung für dich? Dann bewirb dich mit einer kurzen Nachricht.</p></li>
+                    <li><h3>Details klären</h3><p>Besprecht vor der Zusage im Chat, wann und wo ihr euch trefft und was du mitbringen sollst.</p></li>
                 </ol>
-                <a className="text-link" href="/plattform#kategorien">Alle Jobkategorien <ArrowRight aria-hidden="true"/></a>
+                <a className="text-link" href="/plattform" aria-label="Mehr erfahren – So funktioniert JobBridge">Mehr erfahren <ArrowRight aria-hidden="true"/></a>
             </div>
         </section>
         <FeatureSections />

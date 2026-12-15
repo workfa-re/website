@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 130" fill="none" stroke="#1546cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+  <title>Zwei Sprechblasen mit einem vereinbarten Termin</title>
+  <g transform="rotate(-6 55 56)">
+    <path d="M22 18Q44 13 89 16Q104 17 104 31L102 61Q101 76 86 77L51 78L26 94L30 77Q12 78 11 64L10 34Q10 19 22 18Z" fill="#d2e6ff"/>
+    <path d="M14 58L14 38Q13 23 25 22M35 88L51 81M102 24L108 35L107 55" stroke-width="1.2"/>
+    <path d="M28 37Q44 34 85 36M28 47Q55 45 76 46M28 57L52 56"/>
+  </g>
+  <g transform="rotate(6 115 82)">
+    <path d="M78 47Q101 45 144 47Q158 47 158 61L159 87Q158 101 145 102L148 117L125 103L78 104Q65 103 66 91L65 61Q65 47 78 47Z" fill="#a5cbff"/>
+    <path d="M76 45Q111 42 143 44Q155 44 156 56L156 84Q157 98 144 98L145 112L124 98L76 100Q62 100 62 87L61 59Q60 47 76 45Z" fill="#f3f8ff"/>
+    <path d="M98 54L121 53Q126 53 126 57L127 84L92 86L91 59Q91 54 98 54Z" fill="#fff"/>
+    <path d="M92 63L126 62L125 54H93Z" fill="#90bcff" stroke="none"/>
+    <path d="M91 64L126 63M100 50L100 57M117 49L117 56M103 74L108 78L116 69" stroke-width="2.5"/>
+    <path d="M67 71L67 87Q67 96 76 95M143 94L149 88M146 94L151 91" stroke-width="1.2"/>
+  </g>
+  <path d="M114 32L120 18M124 34L135 21M132 37L145 32M19 113L64 110M41 117L103 116M74 122L119 119" stroke-width="1.5"/>
+</svg>

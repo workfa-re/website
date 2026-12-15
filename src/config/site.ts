@@ -24,13 +24,17 @@ export const mainNavItems = [
     { label: "Kontakt", href: "/kontakt" },
 ] as const;
 
-export const footerLinks = [
-    { label: "Über uns", href: "/einblicke/ueber-uns" },
-    { label: "Pressekontakt", href: "/einblicke#presse" },
-    { label: "Kontakt", href: "/kontakt" },
-    { label: "Datenschutz", href: "/datenschutz" },
-    { label: "Impressum", href: "/impressum" },
-] as const;
+export const footerLinks = {
+    about: [
+        { label: "Über uns", href: "/einblicke/ueber-uns" },
+        { label: "Kontakt", href: "/kontakt" },
+        { label: "Einblicke", href: "/einblicke" },
+    ],
+    legal: [
+        { label: "Datenschutz", href: "/datenschutz" },
+        { label: "Impressum", href: "/impressum" },
+    ],
+} as const;
 
 export const appLinks = {
     signIn: `${appOrigin}/?authMode=signin`,
