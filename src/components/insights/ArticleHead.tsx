@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { formatInsightDate, type Insight, getInsightAbsoluteUrl } from "@/content/insights";
+import { ChevronLeft, ArrowUpRight } from "lucide-react";
+import { formatInsightDate, type Insight } from "@/content/insights";
 import { getTeamMember } from "@/content/team";
 import { CopyLink } from "./CopyLink";
 
@@ -10,8 +10,8 @@ export function ArticleHead({ post }: { post: Insight }) {
     const video = post.category === "Video";
     return <>
         <nav className="article-actions between" aria-label="Beitrag">
-            <Link href="/einblicke"><ArrowLeft size={17} aria-hidden="true"/> Einblicke</Link>
-            <CopyLink url={getInsightAbsoluteUrl(post)} />
+            <Link href="/einblicke"><ChevronLeft size={18} aria-hidden="true"/> Einblicke</Link>
+            <CopyLink code={post.shortCode} />
         </nav>
         <header className={post.kind === "own" ? "story-head" : "story-head press-story"}>
             <div>

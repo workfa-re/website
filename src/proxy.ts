@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { appOrigin, shortDomain, shortLinks, websiteOrigin } from "./config/domains";
+import { appOrigin, shortDomain, websiteOrigin } from "./config/domains";
+import { shortLinks } from "./config/short-links";
 
 const headers = {
     "Cache-Control": "private, no-store",

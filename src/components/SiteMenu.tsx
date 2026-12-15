@@ -86,6 +86,7 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
     const [phase, setPhase] = useState<MenuPhase>("closed");
     const dialogId = useId();
     const pathname = usePathname() ?? "/";
+    const controlClass = pathname === "/" ? "glass-control" : "nav-control";
     const router = useRouter();
     const reducedMotion = useReducedMotionPreference();
     const isPresented = phase !== "closed";
@@ -177,7 +178,7 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                 aria-haspopup="dialog"
                 aria-expanded={isPresented}
                 aria-controls={dialogId}
-                className={`glass-control menu-trigger ${className}`}
+                className={`${controlClass} menu-trigger ${className}`}
             >
                 <span className="menu-trigger-icon flex">
                     <Menu className="h-5 w-5 stroke-[1.6]" aria-hidden="true" />
@@ -210,16 +211,19 @@ export function SiteMenuButton({ className = "" }: { className?: string }) {
                             initial={reducedMotion ? false : { y: "-100%" }}
                             animate={{ y: "0%" }}
                             transition={{ duration: reducedMotion ? 0 : .55, ease: EASE }} />
-                        <Link className="wordmark menu-home" href="/" aria-label="JobBridge Startseite"
+                        <Link className="wordmark menu-home" href="/" prefetch={false} aria-label="JobBridge Startseite"
                             onClick={event => handleNavigation(event, "/")}>
-                            <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span>{siteConfig.name}
+                            {pathname === "/" ?
+                                <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span> :
+                                <span className="bridge-mark" aria-hidden="true" />}
+                            {siteConfig.name}
                         </Link>
 
                         <motion.button
                             type="button"
                             onClick={closeMenu}
                             aria-label="Menü schließen"
-                            className="glass-control absolute right-6 top-6 z-20 sm:right-10 sm:top-10"
+                            className={`${controlClass} absolute right-6 top-6 z-20 sm:right-10 sm:top-10`}
                             initial="rest"
                             animate="rest"
                             whileHover="hover"

@@ -33,6 +33,19 @@ const routes = new Map([
   ["/kosten", app + "/legal/mitgliedschaft"], ["/hilfe", site + "/sicherheit#hilfe"],
   ["/presse", site + "/einblicke#presse"], ["/wissen", site + "/einblicke"],
   ["/team", site + "/einblicke/ueber-uns#team"],
+  ["/rezan", site + "/team/rezan-yalcin"],
+  ["/metin", site + "/team/metin-yalcin"],
+  ["/tim", site + "/team/tim-lohmeier"],
+  ["/idee", site + "/einblicke/warum-jobbridge-entstanden-ist"],
+  ["/wdr-studio", site + "/einblicke/wdr-studiogespraech-rezan-yalcin-app-entwickler"],
+  ["/lokalzeit", site + "/einblicke/wdr-lokalzeit-bonn-jobbridge-video"],
+  ["/wdr", site + "/einblicke/wdr-rezan-jobbridge-jugend-forscht"],
+  ["/blick", site + "/einblicke/blick-aktuell-jugend-forscht-bundesfinale-4-platz"],
+  ["/radio-bonn", site + "/einblicke/radio-bonn-jugend-forscht-bundesfinale"],
+  ["/jufo26", site + "/einblicke/jugend-forscht-jobbridge-offiziell-4-preis"],
+  ["/rheinbacher", site + "/einblicke/rheinbacher-jugend-forscht-nrw"],
+  ["/sg-rheinbach", site + "/einblicke/sg-rheinbach-jugend-forscht-landesebene-2026"],
+  ["/rub", site + "/einblicke/rub-jugend-forscht-nrw-spitzenforschertalente"],
   ...["schule", "schulen", "wechsel", "konto-loeschen"].map(name => ["/" + name, site + "/kontakt"]),
   ...["kontakt", "sicherheit", "plattform", "datenschutz", "impressum"].map(name => ["/" + name, site + "/" + name]),
 ]);
@@ -138,6 +151,15 @@ for (const path of pages) {
   const canonical = text.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(new URL(canonical).href, new URL(path, site).href, path);
   assert(!text.includes("https://app.workfa.re"), path);
+  if (text.includes('class="article-actions ') || text.includes('class="between profile-tools"')) {
+    const url = text.match(/<button [^>]*title="(https:\/\/jobbrid\.ge\/[a-z0-9-]+)"[^>]*>.*?Link kopieren<\/span>/s)?.[1];
+    assert(url, "missing share link on " + path);
+    const share = new URL(url);
+    const redirect = await request(share.pathname, share.host);
+    assert.equal(redirect.status, 307, url);
+    assert.equal(redirect.location, canonical, "copy link must return to the same page " + path);
+    checked++;
+  }
   if (path === "/") {
     const intro = text.match(/<div [^>]*data-hero-intro[^>]*>(.*?)<\/div>/s)?.[1];
     assert(intro, "missing homepage intro");

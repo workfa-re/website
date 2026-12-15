@@ -6,10 +6,24 @@ export type TeamMember = {
     displayName: string;
     shortName: string;
     role: string;
+    profileRole?: string;
     description: string;
     profileIntro: string;
+    pressBio?: string;
+    milestones?: {
+        title: string;
+        summary: string;
+        category: string;
+        projectUrl: string;
+        steps: {
+            title: string;
+            description: string;
+            illustration: string;
+        }[];
+    };
     location: string;
     profilePath: string;
+    shortCode?: string;
     profilePending?: boolean;
     profileImage?: {
         src: string;
@@ -41,12 +55,39 @@ export const teamMembers = [
         displayName: "Rezan Yalcin",
         shortName: "Rezan",
         role: "Gründer von JobBridge",
+        profileRole: "Gründer und Entwickler von JobBridge",
         description:
-            "Rezan Yalcin ist der Gründer und Entwickler von JobBridge in Rheinbach. Hier findest du seine Beiträge, das Projekt bei Jugend forscht und Interviews.",
+            "Rezan Yalcin ist Gründer und Entwickler von JobBridge. Für seine digitale Taschengeldbörse erhielt er bei Jugend forscht 2026 den 4. Preis im Fachgebiet Arbeitswelt.",
         profileIntro:
-            "Rezan hat JobBridge in Rheinbach entwickelt. Die Idee kam ihm auf der Suche nach einem Taschengeldjob. Heute bringt die Plattform Jugendliche mit Menschen in ihrer Nähe zusammen, die Hilfe brauchen.",
+            "Als Rezan in Rheinbach einen Taschengeldjob suchte, wollte er selbst sehen, wer in seiner Nähe Hilfe braucht. Also programmierte er JobBridge, eine digitale Taschengeldbörse.",
+        pressBio:
+            "Rezan Yalcin ist Gründer und Entwickler von JobBridge, einer digitalen Taschengeldbörse aus Rheinbach. Die Idee entstand im Wirtschaftsunterricht. Mit seiner App können Jugendliche selbst nach Aufgaben in ihrer Nachbarschaft suchen und sich direkt dafür bewerben. Bei Jugend forscht gewann Rezan 2026 den Regionalwettbewerb in Leverkusen und den Landeswettbewerb in Nordrhein-Westfalen. Im Bundesfinale in Herzogenaurach erhielt er den 4. Preis im Fachgebiet Arbeitswelt. In der WDR-Lokalzeit aus Bonn stellte er JobBridge im Studiogespräch vor.",
+        milestones: {
+            title: "Jugend forscht 2026",
+            summary: "Mit JobBridge erhielt Rezan beim Bundeswettbewerb den 4. Preis im Fachgebiet Arbeitswelt.",
+            category: "Arbeitswelt",
+            projectUrl: siteConfig.projectUrl,
+            steps: [
+                {
+                    title: "Regionalsieg",
+                    description: "In Leverkusen gewann Rezan bei „Jugend forscht junior“ und erhielt den Sonderpreis „Mit Sicherheit die Zukunft gestalten“.",
+                    illustration: "/illustrations/notizbuch.svg",
+                },
+                {
+                    title: "Landessieg in NRW",
+                    description: "In Bochum trat Rezan eine Altersklasse höher an und gewann erneut den ersten Preis.",
+                    illustration: "/illustrations/kompass.svg",
+                },
+                {
+                    title: "4. Preis im Bundesfinale",
+                    description: "Ende Mai stellte Rezan JobBridge in Herzogenaurach vor. Die Bundesjury zeichnete seine App im Fachgebiet Arbeitswelt aus.",
+                    illustration: "/illustrations/auszeichnung.svg",
+                },
+            ],
+        },
         location: "Rheinbach, Deutschland",
         profilePath: "/team/rezan-yalcin",
+        shortCode: "rezan",
         profileImage: {
             src: "/team/rezan-yalcin-portrait.jpeg",
             alt: "Porträt von Rezan Yalcin.",
@@ -115,10 +156,9 @@ export const teamMembers = [
         ],
         knowsAbout: [
             "JobBridge",
-            "sichere Taschengeldjobs",
-            "Jugendschutz",
-            "digitale Plattformen",
-            "Rheinbach",
+            "App-Entwicklung",
+            "Digitale Taschengeldbörsen",
+            "Taschengeldjobs für Jugendliche",
         ],
         sameAs: [
             "https://www.instagram.com/rezanycn/",
@@ -134,6 +174,7 @@ export const teamMembers = [
         profileIntro: "Metin führt die Geschäfte von JobBridge. Er ist dein Ansprechpartner, wenn du mit JobBridge zusammenarbeiten möchtest.",
         location: "",
         profilePath: "/team/metin-yalcin",
+        shortCode: "metin",
         focus: ["Geschäftsführung"],
         contactLinks: [
             {
@@ -159,6 +200,7 @@ export const teamMembers = [
             "Tim testet JobBridge aus Sicht der Menschen, die die Plattform nutzen. Wenn ein Schritt unverständlich ist oder etwas nicht funktioniert, dokumentiert er das für das Produktteam.",
         location: "Rheinbach, Deutschland",
         profilePath: "/team/tim-lohmeier",
+        shortCode: "tim",
         profileImage: {
             src: "/team/tim-lohmeier-portrait.jpg",
             alt: "Porträt von Tim Lohmeier.",

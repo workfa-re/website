@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { SiteMenuButton, sectionState } from "./SiteMenu";
 import { mainNavItems } from "@/config/site";
 
-export function Wordmark() {
-    return <Link href="/" className="wordmark brand-link" aria-label="JobBridge Startseite">
-        <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span>JobBridge
+export function Wordmark({ plain = false }: { plain?: boolean }) {
+    return <Link href="/" prefetch={false} className="wordmark brand-link" aria-label="JobBridge Startseite">
+        {plain ? <span className="bridge-mark" aria-hidden="true" /> :
+            <span className="glass-control" aria-hidden="true"><span className="bridge-mark" /></span>}
+        JobBridge
     </Link>;
 }
 
@@ -25,11 +26,7 @@ export function SiteHeader() {
 
     return <header className={`site-head${current === "/" ? " home-head" : ""}${scrolled ? " scrolled" : ""}`}>
         <div className="head-inner">
-            <Wordmark />
-            {current !== "/" && <Link className="home-link" href="/">
-                <ArrowLeft size={17} aria-hidden="true" />
-                <span>Start<span className="desktop-only">seite</span></span>
-            </Link>}
+            <Wordmark plain={current !== "/"} />
             <nav className="desktop-nav" aria-label="Hauptnavigation">
                 {mainNavItems.map(({ label, href }) =>
                     <Link key={href} href={href} aria-current={sectionState(current, href)}>{label}</Link>)}

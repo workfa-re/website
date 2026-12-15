@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
+import { ArrowDown, Mail } from "lucide-react";
 import { InsightsNavigation } from "@/components/insights/InsightsNavigation";
-import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
-import { siteConfig } from "@/config/site";
+import { PressContact } from "@/components/insights/PressContact";
 
 export default function InsightsLayout({ children }: { children: ReactNode }) {
     return <div className="wrap page journal">
         <header className="journal-intro">
             <h1>Einblicke</h1>
-            <div className="press-contact" id="presse" tabIndex={-1}>
-                <div>
-                    <span>Pressekontakt</span>
-                    <a href={`mailto:${siteConfig.pressEmail}?subject=Presseanfrage`}>{siteConfig.pressEmail}</a>
-                </div>
-                <CopyEmailButton email={siteConfig.pressEmail}/>
-            </div>
+            <a className="press-jump" href="#presse">
+                <Mail size={18} aria-hidden="true" /> Pressekontakt <ArrowDown size={16} aria-hidden="true" />
+            </a>
             <InsightsNavigation />
         </header>
         {children}
+        <PressContact />
     </div>;
 }

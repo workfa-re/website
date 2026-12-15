@@ -7,7 +7,7 @@ export function MemberVisual({ member, prominent = false }: { member: TeamMember
     const photo = member.profileImage;
     if (photo) return <div className="person-photo">
         <Image src={photo.src} alt={photo.alt} fill preload={prominent} loading={prominent ? undefined : "eager"}
-            sizes={prominent ? "(min-width: 760px) 410px, 250px" : "(min-width: 800px) 140px, 104px"}
+            sizes={prominent ? "(min-width: 761px) 410px, 92vw" : "(min-width: 800px) 140px, 104px"}
             style={{objectPosition:photo.position}}/>
     </div>;
     return <div className="role-drawing">

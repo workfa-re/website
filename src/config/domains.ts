@@ -6,7 +6,7 @@ export const shortDomain = "jobbrid.ge";
 // Keep the two destinations distinct. /app shows the platform preview, /my opens the web app.
 type Destination = `${typeof websiteOrigin}/${string}` | `${typeof appOrigin}/${string}`;
 
-export const shortLinks = new Map<string, Destination>([
+export const fixedShortLinks = new Map<string, Destination>([
     ["", `${websiteOrigin}/`],
     ["app", `${websiteOrigin}/#how-it-works`],
     ["my", `${appOrigin}/`],

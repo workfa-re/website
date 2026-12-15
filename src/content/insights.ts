@@ -18,6 +18,7 @@ type ArticleBlock =
 export type OwnInsight = {
     kind: "own";
     slug: string;
+    shortCode: string;
     title: string;
     excerpt: string;
     description: string;
@@ -43,6 +44,9 @@ export type OwnInsight = {
 export type ExternalInsight = {
     kind: "external";
     id: string;
+    shortCode: string;
+    /** Team members this report is about, independent of author and headline. */
+    subjectSlugs?: TeamMemberSlug[];
     title: string;
     excerpt: string;
     category: string;
@@ -78,6 +82,7 @@ export const ownInsights = [
     {
         kind: "own",
         slug: "warum-jobbridge-entstanden-ist",
+        shortCode: "idee",
         title: "Warum JobBridge entstanden ist",
         excerpt:
             "Rezan Yalcin erklärt, wie aus der Suche nach einem Taschengeldjob die Idee für eine digitale Taschengeldbörse in Rheinbach wurde.",
@@ -142,6 +147,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "wdr-studiogespraech-rezan-yalcin-app-entwickler",
+        shortCode: "wdr-studio",
+        subjectSlugs: ["rezan"],
         leadStory: true,
         title: "Studiogespräch: Rezan Yalcin, App-Entwickler",
         excerpt:
@@ -162,6 +169,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "wdr-lokalzeit-bonn-jobbridge-video",
+        shortCode: "lokalzeit",
+        subjectSlugs: ["rezan"],
         title: "Lokalzeit aus Bonn: JobBridge im WDR",
         excerpt:
             "Der WDR-Beitrag ordnet JobBridge als lokales App-Projekt aus Rheinbach ein und zeigt den Weg bis zur Auszeichnung bei Jugend forscht.",
@@ -182,6 +191,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "wdr-rezan-jobbridge-jugend-forscht",
+        shortCode: "wdr",
+        subjectSlugs: ["rezan"],
         title: "15-Jähriger programmiert Job-App: Rezan räumt bei Jugend forscht ab",
         excerpt:
             "Der WDR berichtet über Rezan Yalcin, JobBridge und die Idee einer digitalen Taschengeldbörse für Jugendliche in Rheinbach.",
@@ -202,6 +213,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "blick-aktuell-jugend-forscht-bundesfinale-4-platz",
+        shortCode: "blick",
+        subjectSlugs: ["rezan"],
         title: "Rezan Aaron Yalcin gewinnt 4. Platz beim Jugend-forscht-Bundesfinale",
         excerpt:
             "Blick aktuell berichtet über Rezan Yalcin, JobBridge und den 4. Platz in der Kategorie Arbeitswelt beim Bundesfinale von Jugend forscht.",
@@ -221,6 +234,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "radio-bonn-jugend-forscht-bundesfinale",
+        shortCode: "radio-bonn",
+        subjectSlugs: ["rezan"],
         title: "Jugend-Forscht-Sieg geht nicht nach Rheinbach",
         excerpt:
             "Radio Bonn/Rhein-Sieg berichtet über Rezan Yalcin im Bundesfinale von Jugend forscht und JobBridge als digitale Taschengeldbörse.",
@@ -239,6 +254,7 @@ export const externalInsights = [
     {
         kind: "external",
         id: "jugend-forscht-jobbridge-offiziell-4-preis",
+        shortCode: "jufo26",
         title: "JobBridge – die digitale Taschengeldbörse",
         excerpt:
             "Die offizielle Jugend-forscht-Projektdatenbank führt JobBridge mit Rezan Aaron Yalcin und dem 4. Preis Arbeitswelt beim Bundeswettbewerb 2026.",
@@ -257,6 +273,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "rheinbacher-jugend-forscht-nrw",
+        shortCode: "rheinbacher",
+        subjectSlugs: ["rezan"],
         title: "Jugend forscht NRW zeichnet Rezan Yalcin als Spitzenforschertalent aus",
         excerpt:
             "Der Rheinbacher ordnet den Weg von JobBridge über Regional- und Landeswettbewerb ein.",
@@ -275,6 +293,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "sg-rheinbach-jugend-forscht-landesebene-2026",
+        shortCode: "sg-rheinbach",
+        subjectSlugs: ["rezan"],
         title: "Jugend forscht Landesebene 2026",
         excerpt:
             "Das Städtische Gymnasium Rheinbach berichtet über Rezan Yalcins 1. Platz beim Landeswettbewerb Jugend forscht und die Qualifikation für die Bundesebene.",
@@ -294,6 +314,8 @@ export const externalInsights = [
     {
         kind: "external",
         id: "rub-jugend-forscht-nrw-spitzenforschertalente",
+        shortCode: "rub",
+        subjectSlugs: ["rezan"],
         title: "NRW zeichnet Spitzenforschertalente aus",
         excerpt:
             "Die Ruhr-Universität Bochum berichtet über den NRW-Landeswettbewerb Jugend forscht und JobBridge als 1. Preis in der Kategorie Arbeitswelt.",
@@ -318,10 +340,10 @@ export const allInsights = [...ownInsights, ...externalInsights].toSorted((a, b)
 
 export const latestInsights = allInsights.slice(0, 6);
 
-export function getInsightsByAuthor(authorSlug: string): OwnInsight[] {
-    return ownInsights
-        .filter((insight) => insight.authorSlug === authorSlug)
-        .toSorted((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+export function getProfileInsights(slug: string): Insight[] {
+    return allInsights.filter((item: Insight) => item.kind === "own"
+        ? item.authorSlug === slug
+        : item.subjectSlugs?.some(subject => subject === slug));
 }
 
 export function getInsightSlug(insight: Insight): string {
