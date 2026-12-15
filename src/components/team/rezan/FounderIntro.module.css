@@ -8,7 +8,7 @@
     grid-template-columns:52% 48%;
     grid-template-rows:auto 1fr;
     position:relative;
-    min-height:clamp(550px,100svh - var(--bar) - 1px,min(57vw,790px));
+    min-height:min(100svh - var(--bar) - 1px,clamp(550px,57vw,790px));
 }
 .tools {
     grid-column:1/-1;
@@ -85,66 +85,110 @@
     .intro :global(.glass-button-primary),.intro :global(.profile-social) { font-size:.96rem; gap:7px; }
     .intro :global(.glass-button-primary) { padding-inline:16px; }
 }
-@media (min-width:560px) and (max-width:1079px) and (max-height:520px) {
-    .stage { min-height:max(300px,100svh - var(--bar) - 1px); }
+@media (680px <= width <= 900px) {
+    .stage { min-height:min(61vw,100svh - var(--bar) - 1px); }
+    .intro { padding-block:28px 44px; }
+    .intro h1 { font-size:6.25vw; }
+    .intro :global(.profile-role) { font-size:clamp(1rem,2.38vw,1.15rem); }
+    .intro :global(.profile-bio) { font-size:1.04rem; max-width:97%; margin-top:18px; }
+    .intro :global(.person-contact) { margin-top:22px; }
+}
+@media (560px <= width <= 1079px) and (height <= 520px) {
+    .stage { min-height:calc(100svh - var(--bar) - 1px); grid-template-columns:57% 43%; }
     .tools { padding-top:2px; }
     .intro { padding:8px 0 18px; }
     .intro h1 { font-size:clamp(2rem,5.3vw,2.95rem); }
     .intro :global(.profile-role) { margin-top:4px; font-size:clamp(.97rem,2.22vw,1.1rem); }
-    .intro :global(.profile-bio) { font-size:1rem; line-height:1.37; margin-top:12px; max-width:45vw; }
+    .intro :global(.profile-bio) { font-size:1rem; line-height:1.37; margin-top:12px; max-width:min(100%,44ch); }
     .intro :global(.person-contact) { margin-top:12px; gap:13px; }
     .intro :global(.glass-button-primary),.intro :global(.profile-social) { font-size:.91rem; gap:6px; }
     .intro :global(.glass-button-primary) { min-height:44px; padding-inline:12px; }
     .intro :global(.profile-social) svg:last-child { display:none; }
+    .portrait img { left:79%; height:min(98%,47vw); }
 }
-@media (max-width:559px), (max-width:760px) and (min-height:521px) {
-    .stage {
-        min-height:calc(100svh - var(--bar) - 1px);
-        grid-template-columns:minmax(0,1fr);
-        grid-template-rows:auto auto 1fr;
+@media (width < 680px), (width <= 1079px) and (height < 370px) {
+    /* A circular base frames the shoulders while the head extends above it. */
+    .portrait {
+        position:relative;
+        grid-column:2;
+        place-self:center;
+        height:clamp(145px,100svh - var(--bar) - 76px,34vw);
+        aspect-ratio:.9;
+        overflow:clip;
+        border-radius:0 0 50% 50% / 0 0 45% 45%;
     }
-    .tools { padding-top:4px; }
-    .intro { padding:clamp(14px,4.4svh,52px) 0 0; text-align:center; }
-    .intro h1 { margin:0; font-size:clamp(2.5rem,12.6vw,4rem); }
-    .intro :global(.profile-role) { font-size:clamp(1rem,4.65vw,1.34rem); margin-top:8px; }
+    .portrait::before {
+        content:"";
+        position:absolute;
+        inset:auto 0 0;
+        aspect-ratio:1;
+        border-radius:50%;
+        background:linear-gradient(155deg,#f0f5fc,#deeaf7);
+    }
+    .portrait img { left:50.6%; height:121%; }
+}
+@media (560px <= width <= 1079px) and (height < 370px) {
+    .stage { grid-template-columns:63% 37%; }
+    .portrait { align-self:start; margin-top:10px; }
+    .intro { padding:6px 0 10px; }
+    .intro :global(.profile-bio) { font-size:.96rem; line-height:1.34; margin-top:9px; }
+    .intro :global(.person-contact) { margin-top:9px; }
+}
+@media (width < 680px) and (height > 520px), (width < 560px) {
+    .hero {
+        background:linear-gradient(180deg,#fff 20%,#f5f8fc);
+        /* Keep the next section clear of Safari's floating toolbar. */
+        padding-bottom:clamp(0px,100lvh - 100svh,72px);
+    }
+    .stage {
+        --space:clamp(11px,5svh - 19px,27px);
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        min-height:min(100svh - var(--bar) - 1px,920px);
+        padding-bottom:calc(2 * var(--space));
+    }
+    .tools { width:100%; padding-top:4px; margin-bottom:calc(var(--space) - 3px); }
+    /* Fit the portrait to the space left by the text, including when it wraps. */
+    .portrait {
+        flex:1 0 130px;
+        height:auto;
+        min-height:0; /* Let WebKit recalculate the aspect ratio after a height change. */
+        max-height:min(78vw,350px);
+        margin-top:auto;
+    }
+    .intro {
+        order:1;
+        width:100%;
+        margin-bottom:auto;
+        padding:calc(var(--space) + 2px) 0 0;
+        text-align:center;
+    }
+    .intro h1 { margin:0; font-size:clamp(2.35rem,min(12vw,6.8svh),3.8rem); }
+    .intro :global(.profile-role) { font-size:clamp(1rem,4.55vw,1.3rem); margin-top:7px; }
     .intro :global(.profile-bio) {
-        margin:clamp(14px,2.6svh,34px) auto 0;
-        max-width:36ch;
-        font-size:clamp(1rem,4.4vw,1.25rem);
+        margin:var(--space) auto 0;
+        max-width:34ch;
+        font-size:clamp(1rem,min(4.35vw,2.45svh),1.22rem);
         line-height:1.45;
     }
     .intro :global(.person-contact) {
         gap:10px clamp(13px,5.2vw,32px);
-        margin-top:clamp(16px,2.9svh,36px);
+        margin-top:calc(var(--space) + 4px);
         justify-content:center;
     }
     .intro :global(.glass-button-primary),.intro :global(.profile-social) { font-size:clamp(.925rem,3.9vw,1.1rem); }
     .intro :global(.glass-button-primary) { padding-inline:clamp(15px,4.58vw,24px); min-height:46px; }
-    .portrait { position:relative; min-height:clamp(210px,35svh,400px); margin-top:16px; }
-    .portrait img {
-        top:9%;
-        bottom:auto;
-        left:50.9%;
-        height:max(112%,min(112vw,560px));
-        transform:translate(-50%,-18%);
-    }
 }
-@media (max-width:559px) and (max-height:730px), (max-width:760px) and (521px <= height <= 730px) {
-    .intro { padding-top:12px; }
-    .intro h1 { font-size:clamp(2.35rem,11.4vw,3rem); }
-    .intro :global(.profile-role) { margin-top:5px; }
-    .intro :global(.profile-bio) { font-size:1rem; margin-top:14px; }
-    .intro :global(.person-contact) { margin-top:15px; }
-    .portrait { min-height:190px; margin-top:10px; }
-    .portrait img { top:6%; height:max(118%,min(109vw,64svh)); }
+@media (680px <= width <= 760px) {
+    .intro :global(.person-contact) { gap:13px; }
+    .intro :global(.profile-social) svg:last-child { display:none; }
 }
-@media (max-width:374px) {
+@media (width < 375px), (560px <= width < 635px) and (height <= 520px) {
     .intro :global(.glass-button-primary),.intro :global(.profile-social) { font-size:.89rem; gap:5px; }
     .intro :global(.glass-button-primary) { padding-inline:12px; }
     .intro :global(.profile-social) svg:last-child { display:none; }
 }
-@media (max-width:559px) and (max-height:620px) {
+@media (width < 560px) and (height <= 620px) {
     .intro :global(.profile-bio) { line-height:1.36; }
-    .portrait { min-height:150px; }
-    .portrait img { height:max(118%,min(100vw,51svh)); }
 }
