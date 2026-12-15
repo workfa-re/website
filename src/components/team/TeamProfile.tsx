@@ -11,6 +11,8 @@ import { ProfileContributions } from "./ProfileContributions";
 import { profileJsonLd } from "./profileMetadata";
 import { MemberVisual } from "./TeamOverviewSection";
 import styles from "./ProfileSurfaces.module.css";
+import { FounderIntro } from "./rezan/FounderIntro";
+import { PortfolioNote } from "./rezan/PortfolioNote";
 
 export { createTeamProfileMetadata } from "./profileMetadata";
 
@@ -43,7 +45,7 @@ function Milestones({ milestones }: { milestones: NonNullable<TeamMember["milest
     return (
         <section className="milestones" aria-labelledby="milestone-heading">
             <h2 id="milestone-heading">
-                <Image src="/illustrations/auszeichnung.svg" alt="" width={160} height={170} unoptimized />
+                <Image src="/team/rezan/medaille.svg" alt="" width={160} height={170} unoptimized />
                 {milestones.title}
             </h2>
             <p>{milestones.summary}</p>
@@ -75,49 +77,50 @@ function Milestones({ milestones }: { milestones: NonNullable<TeamMember["milest
 }
 
 export function TeamProfile({ member }: { member: TeamMember }) {
-    const isFounder = member.slug === "rezan";
+    const isFounder = member.slug === "rezan" && !member.profilePending;
     const insights = member.profilePending ? [] : getProfileInsights(member.slug);
     const socials = member.contactLinks.filter(link => link.kind === "instagram" || link.label === "LinkedIn");
     const directEmail = !member.profilePending && member.contactLinks.find(link => link.kind === "direct-email");
     const teamEmail = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(`Für ${member.displayName}`)}`;
 
-    return (
-        <article className={isFounder ? "wrap profile founder" : "wrap profile"}>
-            {!member.profilePending && (
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd(member, insights)) }} />
-            )}
-            <div className="between profile-tools">
-                <Link className="team-back" href="/einblicke/ueber-uns#team">
-                    <ChevronLeft size={18} aria-hidden="true" /> Zum Team
-                </Link>
-                {!member.profilePending && member.shortCode && <CopyLink code={member.shortCode} />}
-            </div>
-            <header className="profile-hero">
-                <div className="profile-intro">
-                    <hgroup>
-                        <h1>{member.displayName}</h1>
-                        {!member.profilePending && <p className="profile-role">{member.profileRole ?? member.role}</p>}
-                    </hgroup>
-                    {member.profilePending ? <p className="lead">Bei Fragen erreichst du uns über den allgemeinen Teamkontakt.</p> : <>
-                        {!isFounder && member.location && <p className="place"><MapPin aria-hidden="true" size={16} /> {member.location}</p>}
-                        <p className="profile-bio">{member.profileIntro}</p>
-                    </>}
-                    <div className="person-contact">
-                        <a className={isFounder ? "glass-button glass-button-primary" : "glass-button"}
-                            href={directEmail ? directEmail.href : teamEmail}>
-                            <Mail aria-hidden="true" size={18} />{directEmail ? "E-Mail schreiben" : "Team kontaktieren"}
-                        </a>
-                        {socials.map(link => (
-                            <a key={link.href} className={isFounder ? "profile-social" : "glass-button social-link"}
-                                href={link.href} rel="me" aria-label={link.kind === "instagram" ? `Instagram · ${link.value}` : undefined}>
-                                {link.kind === "instagram" && <Instagram size={20} aria-hidden="true" />}
-                                {link.kind === "instagram" ? link.value : link.label} <ArrowUpRight aria-hidden="true" size={17} />
-                            </a>
-                        ))}
-                    </div>
-                </div>
-                {!member.profilePending && <MemberVisual member={member} prominent />}
-            </header>
+    const toolbar = (
+        <div className="between profile-tools">
+            <Link className="team-back" href="/einblicke/ueber-uns#team">
+                <ChevronLeft size={18} aria-hidden="true" /> Zum Team
+            </Link>
+            {!member.profilePending && member.shortCode && <CopyLink code={member.shortCode} />}
+        </div>
+    );
+    const contacts = (
+        <div className="person-contact">
+            <a className={isFounder ? "glass-button glass-button-primary" : "glass-button"}
+                href={directEmail ? directEmail.href : teamEmail}>
+                <Mail aria-hidden="true" size={18} />{directEmail ? "E-Mail schreiben" : "Team kontaktieren"}
+            </a>
+            {socials.map(link => (
+                <a key={link.href} className={isFounder ? "profile-social" : "glass-button social-link"}
+                    href={link.href} rel="me" aria-label={link.kind === "instagram" ? `Instagram · ${link.value}` : undefined}>
+                    {link.kind === "instagram" && <Instagram size={20} aria-hidden="true" />}
+                    {link.kind === "instagram" ? link.value : link.label} <ArrowUpRight aria-hidden="true" size={17} />
+                </a>
+            ))}
+        </div>
+    );
+    const intro = (
+        <>
+            <hgroup>
+                <h1>{member.displayName}</h1>
+                {!member.profilePending && <p className="profile-role">{member.profileRole ?? member.role}</p>}
+            </hgroup>
+            {member.profilePending ? <p className="lead">Bei Fragen erreichst du uns über den allgemeinen Teamkontakt.</p> : <>
+                {!isFounder && member.location && <p className="place"><MapPin aria-hidden="true" size={16} /> {member.location}</p>}
+                <p className="profile-bio">{member.profileIntro}</p>
+            </>}
+            {contacts}
+        </>
+    );
+    const sections = (
+        <>
             {member.milestones && <Milestones milestones={member.milestones} />}
             {member.slug === "tim-lohmeier" && <section className="award">
                 <Image src="/illustrations/categories/it_help.svg" alt="" width={160} height={150} unoptimized />
@@ -134,7 +137,27 @@ export function TeamProfile({ member }: { member: TeamMember }) {
                     row: <ProfileStory item={item} author={member.displayName} />,
                 }))} />
             )}
-            {member.pressBio && <PressContact bio={member.pressBio} />}
+            {isFounder && <PortfolioNote />}
+            {member.pressBio && <PressContact bio={member.pressBio} illustration={isFounder ? "/team/rezan/brief.svg" : undefined} />}
+        </>
+    );
+
+    return (
+        <article className={isFounder ? "founder" : "wrap profile"}>
+            {!member.profilePending && (
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd(member, insights)) }} />
+            )}
+            {isFounder ? <>
+                <FounderIntro member={member} toolbar={toolbar}>{intro}</FounderIntro>
+                <div className="wrap founder-body">{sections}</div>
+            </> : <>
+                {toolbar}
+                <header className="profile-hero">
+                    <div className="profile-intro">{intro}</div>
+                    {!member.profilePending && <MemberVisual member={member} prominent />}
+                </header>
+                {sections}
+            </>}
         </article>
     );
 }

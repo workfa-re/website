@@ -59,7 +59,7 @@ export const teamMembers = [
         description:
             "Rezan Yalcin ist Gründer und Entwickler von JobBridge. Für seine digitale Taschengeldbörse erhielt er bei Jugend forscht 2026 den 4. Preis im Fachgebiet Arbeitswelt.",
         profileIntro:
-            "Als Rezan in Rheinbach einen Taschengeldjob suchte, wollte er selbst sehen, wer in seiner Nähe Hilfe braucht. Also programmierte er JobBridge, eine digitale Taschengeldbörse.",
+            "Als Rezan in Rheinbach einen Taschengeldjob suchte, wollte er auf einen Blick sehen, wer in seiner Nähe Hilfe brauchte. Also programmierte er JobBridge, eine digitale Taschengeldbörse.",
         pressBio:
             "Rezan Yalcin ist Gründer und Entwickler von JobBridge, einer digitalen Taschengeldbörse aus Rheinbach. Die Idee entstand im Wirtschaftsunterricht. Mit seiner App können Jugendliche selbst nach Aufgaben in ihrer Nachbarschaft suchen und sich direkt dafür bewerben. Bei Jugend forscht gewann Rezan 2026 den Regionalwettbewerb in Leverkusen und den Landeswettbewerb in Nordrhein-Westfalen. Im Bundesfinale in Herzogenaurach erhielt er den 4. Preis im Fachgebiet Arbeitswelt. In der WDR-Lokalzeit aus Bonn stellte er JobBridge im Studiogespräch vor.",
         milestones: {
@@ -71,17 +71,17 @@ export const teamMembers = [
                 {
                     title: "Regionalsieg",
                     description: "In Leverkusen gewann Rezan bei „Jugend forscht junior“ und erhielt den Sonderpreis „Mit Sicherheit die Zukunft gestalten“.",
-                    illustration: "/illustrations/notizbuch.svg",
+                    illustration: "/team/rezan/notiz.svg",
                 },
                 {
                     title: "Landessieg in NRW",
                     description: "In Bochum trat Rezan eine Altersklasse höher an und gewann erneut den ersten Preis.",
-                    illustration: "/illustrations/kompass.svg",
+                    illustration: "/team/rezan/kompass.svg",
                 },
                 {
                     title: "4. Preis im Bundesfinale",
                     description: "Ende Mai stellte Rezan JobBridge in Herzogenaurach vor. Die Bundesjury zeichnete seine App im Fachgebiet Arbeitswelt aus.",
-                    illustration: "/illustrations/auszeichnung.svg",
+                    illustration: "/team/rezan/medaille.svg",
                 },
             ],
         },
@@ -162,6 +162,7 @@ export const teamMembers = [
         ],
         sameAs: [
             "https://www.instagram.com/rezanycn/",
+            "https://work.rezan.me/",
         ],
     },
     {

@@ -120,3 +120,11 @@ SHA-256 dient der eindeutigen Zuordnung der oben beschriebenen Dateien. Alle 17 
 | `public/insights/rezan-yalcin-profile-jugend-forscht.jpg` | `b717791a2261e49523e2e897ec1b452b21e0e149a93dc45f2877e3fdaa5fc8ef` |
 | `public/insights/sg-rheinbach-bundeswettbewerb.jpg` | `2ba17f4d6c67cf8d3f0f39d235c482ca2417cbf431c3f26ef7a13b2f70c5799b` |
 | `public/insights/wdr-jobbridge-programmieren.jpg` | `43becb6f1056e3b3aca1447464a61ba5ab41e36f816d04c4420b5ae39eae5c2e` |
+
+## Profil von Rezan Yalcin am 15.12.2026
+
+Das Originalfoto `public/team/rezan-yalcin-portrait.jpeg` bleibt unverändert. Im Profil begrenzt die von Hand gezeichnete Kontur `public/team/rezan/kontur.svg` den sichtbaren Bereich per CSS. Für die Teamübersicht und die Linkvorschau wird weiterhin das vollständige Foto als Quelle verwendet.
+
+Medaille, Notizbuch, Kompass und Brief in `public/team/rezan/` sind für dieses Profil als einfache SVG-Linienzeichnungen angelegt.
+
+Die kurze 3D-Animation `services-web.mp4` und das Standbild `services-web-poster.webp` in `public/team/rezan/` stammen unverändert von [Rezans Arbeitsseite](https://work.rezan.me/). Sie erscheinen ausschließlich beim Link zu den Softwareprojekten.

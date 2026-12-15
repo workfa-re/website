@@ -35,6 +35,7 @@ export function createTeamProfileMetadata(member: TeamMember): Metadata {
 
 export function profileJsonLd(member: TeamMember, insights: Insight[]) {
     const url = `${siteConfig.url}${member.profilePath}`;
+    const portrait = member.profileImage && new URL(member.profileImage.src, siteConfig.url).href;
     const personId = `${url}#person`;
     const milestones = member.milestones;
     const articles = insights.filter(item => item.kind === "own");
@@ -48,6 +49,7 @@ export function profileJsonLd(member: TeamMember, insights: Insight[]) {
         name: `${member.displayName} | ${siteConfig.name}`,
         description: member.description,
         inLanguage: "de-DE",
+        primaryImageOfPage: portrait,
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         mainEntity: {
             "@type": "Person",
@@ -57,7 +59,7 @@ export function profileJsonLd(member: TeamMember, insights: Insight[]) {
             mainEntityOfPage: { "@id": `${url}#profile` },
             jobTitle: member.profileRole ?? member.role,
             description: member.pressBio ?? member.profileIntro,
-            image: member.profileImage && new URL(member.profileImage.src, siteConfig.url).href,
+            image: portrait,
             worksFor: { "@id": `${siteConfig.url}/#organization`, "@type": "Organization", name: siteConfig.name },
             knowsAbout: member.knowsAbout.length ? member.knowsAbout : undefined,
             sameAs: member.sameAs,

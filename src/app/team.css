@@ -98,71 +98,9 @@
 .person-contact .glass-button:not(.glass-button-primary) { background-color:white; font-size:1rem; gap:9px; }
 .person-contact .glass-button:not(.glass-button-primary):hover { color:var(--blue); }
 
-/* The founder's landscape portrait keeps its wider framing on a single column. */
-.founder {
-    --inset:clamp(0px,4vw - 18px,44px);
-    max-width:1160px;
-    padding-top:clamp(12px,1.8vw,26px);
-}
-.founder .profile-tools {
-    margin:0 var(--inset) clamp(18px,1.8vw,26px);
-}
-.profile-social {
-    display:inline-flex;
-    align-items:center;
-    min-height:44px;
-    gap:9px;
-    color:var(--ink);
-    font-weight:550;
-    letter-spacing:-.012em;
-}
-.profile-social:hover { color:var(--blue); }
-.founder .profile-hero {
-    margin-inline:var(--inset);
-    grid-template-columns:33.5% minmax(0,1fr);
-    gap:clamp(32px,4.2vw,60px);
-}
-.founder .person-photo {
-    grid-area:1/1;
-    aspect-ratio:1;
-    border-radius:clamp(18px,2.1vw,28px);
-    box-shadow:none;
-    outline:none;
-}
-@media (min-width:941px) {
-    .founder .person-photo img { transform:scale(1.14); transform-origin:50% 62%; }
-}
-.founder h1 {
-    font-size:clamp(3rem,5.35vw,4.75rem);
-    letter-spacing:-.044em;
-    font-weight:630;
-}
-.founder .profile-role {
-    margin-top:clamp(6px,.65vw,10px);
-    color:#515761;
-    font-size:clamp(1.25rem,1.95vw,1.65rem);
-    font-weight:465;
-    line-height:1.3;
-    letter-spacing:-.022em;
-}
-.founder .profile-bio {
-    max-width:52ch;
-    margin-top:clamp(17px,1.8vw,24px);
-    font-size:clamp(1.08rem,1.58vw,1.32rem);
-    line-height:1.5;
-    text-wrap:balance;
-}
-.founder .person-contact { gap:12px clamp(18px,2.5vw,36px); }
-.founder .glass-button-primary {
-    gap:10px;
-    padding-inline:26px;
-    font-size:1.05rem;
-    background:var(--blue);
-    box-shadow:0 4px 12px -6px #1645c94d;
-}
-.founder .glass-button-primary:hover { background:var(--deep); }
-.profile-social { font-size:1.04rem; }
-.founder .press-contact { margin-top:clamp(68px,8vw,112px); }
+.founder-body { max-width:1200px; }
+.founder-body .press-contact { margin-top:clamp(50px,5vw,76px); }
+.founder-body .press-contact > img { width:clamp(56px,6.3vw,86px); }
 .press-bio { grid-column:2/-1; }
 .press-bio summary {
     display:flex;
@@ -175,7 +113,8 @@
     font-weight:570;
 }
 .press-bio summary::-webkit-details-marker { display:none; }
-.press-bio[open] summary svg { transform:rotate(180deg); }
+.press-bio :is(.bio-info,.bio-close) { display:none; }
+.press-bio[open] .bio-chevron { transform:rotate(180deg); }
 .press-bio p {
     max-width:68ch;
     color:#293d56;
@@ -190,14 +129,14 @@
 }
 
 .milestones {
-    --gap:clamp(24px,3.8vw,54px);
-    --drawing:clamp(82px,8vw,110px);
-    --medal:clamp(94px,9vw,122px);
+    --gap:clamp(22px,2.4vw,36px);
+    --drawing:clamp(64px,5.5vw,86px);
+    --medal:clamp(74px,7vw,98px);
     --offset:calc(var(--medal) + var(--gap));
     margin-top:clamp(40px,4vw,60px);
     padding:clamp(26px,2.6vw,38px) clamp(24px,3.3vw,48px) clamp(16px,1.9vw,28px);
-    border-radius:26px;
-    background:#edf5ff;
+    border-radius:20px;
+    background:#eff5fc;
 }
 .milestones h2 {
     display:flex;
@@ -208,7 +147,7 @@
 .milestones h2,.milestones > p,.milestones summary { margin-left:var(--offset); }
 .milestones h2 img {
     position:absolute;
-    top:0;
+    top:8px;
     right:calc(100% + var(--gap));
     width:var(--medal);
 }
@@ -251,9 +190,6 @@
     letter-spacing:-.009em;
 }
 @media (max-width:940px) {
-    .founder { --inset:0px; }
-    .founder .profile-hero { grid-template-columns:36% minmax(0,1fr); }
-    .founder .person-photo { aspect-ratio:4/5; }
     .milestones {
         --gap:28px;
         --drawing:clamp(58px,13vw,96px);
@@ -276,17 +212,8 @@
     .milestones p { margin-top:6px; }
 }
 @media (max-width:760px) {
-    .founder { max-width:540px; }
-    .founder .profile-tools { margin-bottom:10px; }
+    .founder-body { max-width:540px; }
     .profile-tools > * { font-size:.94rem; gap:7px; }
-    .founder .profile-hero { grid-template-columns:minmax(0,1fr); gap:20px; }
-    .founder .person-photo { width:100%; aspect-ratio:1.85; margin:0; }
-    .founder h1 { font-size:clamp(2.34rem,11vw,3.35rem); }
-    .founder .profile-role { font-size:clamp(1rem,4.7vw,1.275rem); }
-    .founder .profile-bio { margin-top:18px; font-size:1.075rem; text-wrap:pretty; }
-    .founder .person-contact { gap:8px clamp(12px,5vw,26px); }
-    .founder .glass-button-primary,.profile-social { font-size:.96rem; gap:7px; }
-    .founder .glass-button-primary { min-height:46px; padding-inline:18px; }
     .milestones {
         --offset:0px;
         padding:18px 20px 12px;
@@ -294,18 +221,21 @@
         border-radius:20px;
     }
     .milestones h2 { gap:12px; font-size:clamp(1.24rem,6.1vw,1.7rem); }
-    .milestones h2 img { position:static; width:clamp(42px,12vw,60px); }
+    .milestones h2 img { position:static; width:clamp(36px,10.5vw,50px); }
     .milestones h3 { font-size:1.14rem; }
     .milestones p { font-size:.98rem; line-height:1.48; overflow-wrap:anywhere; }
     .milestones .text-link { font-size:.98rem; }
+    .press-contact:has(.press-bio) { position:relative; }
+    .press-contact:has(.press-bio) h2 { padding-right:44px; }
     .press-bio { grid-column:1/-1; }
+    /* Keep the same tap target next to the heading when the text expands below the email. */
+    .press-bio:not([open]),.press-bio[open] summary { position:absolute; top:14px; right:0; }
+    .press-bio summary { width:44px; justify-content:center; border-radius:50%; }
+    .press-bio summary:is(:hover,:focus-visible) { background:var(--wash); }
+    .press-bio summary :is(span,.bio-chevron) { display:none; }
+    .press-bio:not([open]) .bio-info,.press-bio[open] .bio-close { display:block; }
 }
 @media (max-width:374px) {
-    .founder .glass-button-primary,.profile-social { font-size:.89rem; gap:5px; }
-    .founder .glass-button-primary { padding-inline:12px; }
     .milestones { padding-inline:16px; --drawing:44px; }
     .milestones h3 { font-size:1.06rem; }
-}
-@media (max-width:349px) {
-    .profile-social svg:last-child { display:none; }
 }
