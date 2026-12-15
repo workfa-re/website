@@ -28,7 +28,7 @@ export const featuredCategories = ["garden", "it_help", "pets"] as const satisfi
 type HeroJob = { title: string; description: string; minutes: number; hourly: number };
 export const jobs: Record<(typeof featuredCategories)[number], HeroJob> = {
     garden: {
-        title: "Balkonpflanzen gießen", hourly: 14, minutes: 30,
+        title: "Pflanzen gießen", hourly: 14, minutes: 30,
         description: "Während der Ferien brauchen die Pflanzen jeden Morgen Wasser. Die Gießkanne steht bereit.",
     },
     it_help: {

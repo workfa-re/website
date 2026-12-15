@@ -1,5 +1,18 @@
 # Bildherkunft und Verwendung
 
+## Startseite am 15.12.2026
+
+Die vier Querformatfotos liegen unter `src/components/ui/hero/`. Sie stammen von Pexels und wurden dort mit 2560 Pixeln Breite als JPEG geladen. Next.js liefert passende Bildgrößen aus der eigenen Domain. Der Ausschnitt und die Helligkeit an den Bildrändern werden im Layout eingestellt. Die Fotos illustrieren die Aufgaben. Sie zeigen keine Erfahrungsberichte oder Empfehlungen für JobBridge.
+
+| Datei | Verwendung | Fotograf und Quelle | Kamera laut Pexels |
+|---|---|---|---|
+| `garten.jpg` | Pflanzen gießen, Desktop | [Gustavo Fring](https://www.pexels.com/photo/woman-watering-plants-4894632/) | Canon EOS 5D Mark III |
+| `garten-mobil.jpg` | Pflanzen gießen, schmale Displays | [Gustavo Fring](https://www.pexels.com/photo/woman-watering-green-plants-4894621/) | Canon EOS 5D Mark III |
+| `handy.jpg` | Unterstützung am Smartphone | [Andrea Piacquadio](https://www.pexels.com/photo/cheerful-senior-mother-and-adult-daughter-using-smartphone-together-3791664/) | Canon EOS 5D Mark III |
+| `hund.jpg` | Spaziergang im Park | [SHVETS production](https://www.pexels.com/photo/a-woman-walking-her-pet-dog-at-a-park-8413797/) | Sony ILCE-7M3 |
+
+Für die Aufnahmen gilt die [Pexels-Lizenz](https://www.pexels.com/license/). Das bisherige Weinbergfoto bleibt für das separate Vorschaubild beim Teilen der Website erhalten.
+
 ## Aktueller Icon-Stand – 16.09.2026
 
 - Nach der Nutzerkorrektur bleibt die blaue Brücke ohne dunkelblauen Hintergrund

@@ -1,0 +1,139 @@
+.backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    container-type: size;
+    pointer-events: none;
+    overflow: clip;
+}
+.view {
+    position: absolute;
+    inset: 0;
+    background: var(--sky);
+    opacity: 0;
+}
+.view[data-active=true] { opacity: 1; z-index: 1; }
+.view img { position: absolute; max-width: none; height: auto; }
+.garden { --sky: #fcfaef; --ground: #dedec0; }
+.phone { --sky: #f3f5ef; --ground: #deddd3; }
+.walk { --sky: #f3f8f2; --ground: #cec7c3; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Keep the outgoing photo opaque until its replacement has faded in. */
+    .view { transition: opacity 0s .56s; }
+    .view[data-active=true] { transition: opacity .56s cubic-bezier(.25,.55,.3,1); }
+}
+
+@media (min-width: 851px) {
+    /* The main subject stays between the text and cards, including on ultrawide displays. */
+    .subject img {
+        width: var(--size);
+        bottom: 0;
+        left: calc(var(--center) - var(--size) * var(--focus));
+        mask-image:
+            linear-gradient(to right, transparent, black var(--start, 20%) var(--end, 100%), transparent),
+            linear-gradient(to bottom, transparent, black var(--top, 20%));
+        mask-composite: intersect;
+    }
+    .edge img {
+        inset: 0 auto auto 0;
+        width: 205cqw;
+        height: 100%;
+        object-fit: cover;
+        object-position: left 36%;
+        mask-image: linear-gradient(to right, #000a, transparent 19%);
+    }
+    .view::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--shade);
+    }
+    .garden {
+        --size: min(150cqh, 115cqw);
+        --focus: .42;
+        --center: 57.5cqw;
+        --top: 8%;
+        --shade: linear-gradient(112deg, #fcfaef96 17%, #fcfaef99 40%, transparent 52%);
+    }
+    .walk {
+        --size: min(max(95cqw, 141.5cqh), 174cqh, 115cqw);
+        --focus: .436;
+        --center: 54cqw;
+        --shade: linear-gradient(108deg, #f3f8f292 20%, #f3f8f28e 38%, transparent 50%);
+    }
+    .phone {
+        --size: min(63cqw, 107cqh);
+        --focus: .448;
+        --center: 50cqw;
+        --top: 14%;
+        --end: 75%;
+        --shade: linear-gradient(125deg, #f3f5efb8 22%, #f3f5ef9d 37%, transparent 46%);
+        background: #e7ecd9;
+    }
+    .phone .edge img {
+        left: auto;
+        right: 0;
+        width: 380cqw;
+        object-position: right top;
+        mask-image: none;
+        opacity: .78;
+    }
+    @container (width < 1100px) {
+        .garden { --center: 54cqw; }
+        .phone { --shade: linear-gradient(115deg, #f3f5efc2 24%, #f3f5efad 40%, transparent 52%); }
+    }
+    @container (aspect-ratio > 1.8) {
+        .garden {
+            --end: 83%;
+            background: linear-gradient(175deg, #fcfaef 28%, #e0dbac 69%, #bcc299);
+        }
+    }
+    @container (aspect-ratio > 2.03) {
+        .walk {
+            --end: 82%;
+            background: linear-gradient(175deg, #f3f8f2 26%, #d1e4c8 60%, #cec7c3 90%);
+        }
+    }
+    @container (width > 1800px) {
+        .garden { --shade: linear-gradient(108deg, #fcfaefa0 22%, #fcfaefa0 42%, transparent 54%); }
+        .phone { --shade: linear-gradient(121deg, #f3f5efbb 26%, #f3f5efa8 40%, transparent 49%); }
+        .walk { --shade: linear-gradient(108deg, #f3f8f29f 20%, #f3f8f29b 41%, transparent 51%); }
+    }
+}
+
+@media (max-width: 850px) {
+    /* The free space between the action and deck is the reference for each crop. */
+    .backdrop {
+        position: relative;
+        grid-area: 2 / 1;
+        overflow: visible;
+        align-self: stretch;
+        justify-self: center;
+        width: calc(100vw - 2 * var(--frame));
+    }
+    .view {
+        inset: -100vh 0;
+        background: linear-gradient(to bottom, var(--sky) 100vh, var(--ground) calc(100vh + 100cqh));
+    }
+    .edge { display: none; }
+    .subject img { left: 0; top: 50%; width: 100%; object-fit: cover; }
+    .garden img {
+        height: max(66.67cqw, 103cqh);
+        transform: translateY(-48%);
+        object-position: 72% center;
+        mask-image: linear-gradient(to bottom, transparent, black 16% 88%, transparent);
+    }
+    .phone img {
+        height: max(66.67cqw, 125cqh);
+        transform: translateY(-46%);
+        object-position: 44% center;
+        mask-image: linear-gradient(to bottom, transparent, black 16% 78%, transparent);
+    }
+    .walk img {
+        height: max(70.7cqw, 112cqh);
+        transform: translateY(-60%);
+        object-position: 35% bottom;
+        mask-image: linear-gradient(to bottom, transparent, black 25% 94%, transparent);
+    }
+}
