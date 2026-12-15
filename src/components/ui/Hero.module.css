@@ -5,10 +5,10 @@
     touch-action: pan-y pinch-zoom;
     display: grid;
     margin: var(--frame);
-    min-height: clamp(680px, calc(100svh - var(--frame) * 2), 980px);
+    min-height: clamp(540px, calc(100svh - var(--frame) * 2), 980px);
     border-radius: clamp(24px, 2.8vw, 46px);
-    background-color: #fcfaef;
-    color: #081c36;
+    background-color: #1b2b38;
+    color: #fff;
 }
 .stage {
     width: var(--stage);
@@ -17,30 +17,33 @@
     grid-template-columns: 52% 37%;
     align-items: center;
     justify-content: space-between;
-    padding-block: 128px 155px;
+    padding-block: clamp(82px, 12svh, 128px) clamp(60px, 15svh, 155px);
 }
+/* Only the photos crossfade. Keep text and controls in their own stacking contexts. */
+.intro, .scene { position: relative; z-index: 1; }
+:global(body):has(.hero) :global(.home-head:not(.scrolled) .head-inner > .brand-link) { color: white; }
+:global(body):has(.hero) :global(.home-head:not(.scrolled) .head-inner .glass-control) { background-color: #ffffffc7; }
 .intro h1 {
-    font-size: min(6.26vw, 6.35rem);
+    font-size: min(5.07vw, 5.25rem);
     line-height: 1;
     letter-spacing: -.052em;
     white-space: nowrap;
     margin-inline-start: -.048em;
     font-weight: 680;
 }
-.intro h1 span { display: inline-block; color: #0a399d; margin-inline-start: .038em; }
+.intro h1 span { display: inline-block; color: #d3e7ff; margin-inline-start: .038em; }
 .intro p {
-    margin: 26px 0 32px;
-    max-width: 33ch;
-    font-size: clamp(17px, 1.51vw, 22px);
+    margin: 23px 0 29px;
+    max-width: 31ch;
+    font-size: clamp(16px, 1.4vw, 21px);
     line-height: 1.47;
     letter-spacing: -.016em;
     text-wrap: balance;
     font-weight: 460;
 }
 .scene {
-    width: min(95%, 440px);
+    width: min(83%, 418px);
     justify-self: end;
-    position: relative;
     margin-top: 68px;
 }
 .stack { display: grid; user-select: none; -webkit-user-select: none; cursor: grab; }
@@ -60,7 +63,7 @@
 .card[data-focused=false] { pointer-events: none; background: linear-gradient(115deg,#ffffff8a,#a6d4ff6b); }
 .card[data-focused=false] .face { opacity: 0; visibility: hidden; transition: none; }
 .face {
-    padding: clamp(20px, 2.15vw, 32px);
+    padding: clamp(17px, 1.72vw, 28px);
     display: flex;
     height: 100%;
     flex-direction: column;
@@ -69,18 +72,18 @@
     border-radius: inherit;
     transition: opacity .18s ease;
 }
-.top { display: grid; grid-template-columns: 1fr 32%; align-items: center; gap: 5px; }
+.top { display: grid; grid-template-columns: 1fr 25%; align-items: center; gap: 5px; }
 .top img { transform: scale(1.12); }
 .category { display: block; color: #284868; font-size: clamp(.8rem, 1.04vw, .935rem); font-weight: 525; }
 .top h2 {
     margin-top: 10px;
     text-wrap: balance;
-    font-size: clamp(1.38rem, 2.1vw, 1.94rem);
+    font-size: clamp(1.0625rem, 1.78vw, 1.75rem);
     line-height: 1.09;
     letter-spacing: -.036em;
     font-weight: 660;
 }
-.face p { margin: 16px 0 23px; font-size: clamp(.99rem, 1.29vw, 1.115rem); line-height: 1.45; color: #263d55; }
+.face p { margin: 16px 0 23px; font-size: clamp(.9375rem, 1.225vw, 1.094rem); line-height: 1.45; color: #263d55; }
 .facts {
     font-variant-numeric: tabular-nums;
     border-top: 1px solid #12294a27;
@@ -98,11 +101,12 @@
 .controls {
     display: flex;
     align-items: center;
+    color: #0e233e;
     width: fit-content;
-    margin: 52px auto 0;
+    margin: 42px auto 0;
     border-radius: 30px;
     padding-inline: 5px;
-    background: #f1f8ffc2;
+    background: #f1f8ffe0;
     box-shadow: var(--glass-surface-shadow);
     -webkit-backdrop-filter: var(--glass-surface-filter);
     backdrop-filter: var(--glass-surface-filter);
@@ -115,61 +119,121 @@
 .controls button:active { scale: .96; }
 .controls button:hover span { background-color: #153e8b; }
 
-@media (min-width: 851px) and (max-width: 1130px) {
-    .stage { grid-template-columns: 49% 37.5%; }
-    .intro h1 { font-size: 5.95vw; }
-    .intro p { font-size: clamp(16px, 1.66vw, 17.5px); }
-    .scene { width: 98%; }
-    .top { grid-template-columns: 1fr 27%; }
-    .top h2 { font-size: clamp(19px, 2.1vw, 24px); }
-    .face p { font-size: 15px; }
+
+@media (min-width: 851px) and (max-width: 1040px) {
+    .stage { grid-template-columns: 44% 38%; }
+    .intro p { max-width: 29ch; }
+    .scene { width: 86%; }
+    .face { padding: 16px; }
+    .facts { font-size: .86rem; gap: 12px; }
 }
-@media (min-width: 851px) and (max-width: 1000px) {
-    .intro p { max-width: 31ch; }
-}
+
 @media (max-width: 850px) {
-    .hero { min-height: calc(100svh - var(--frame) * 2); }
-    .stage {
-        grid-template: max-content minmax(max(174px, 55vw), 1fr) max-content / 100%;
-        padding: clamp(74px, 8.7svh, 97px) 0 13px;
+    .hero {
+        min-height: calc(100svh - var(--frame) * 2);
     }
-    .intro { grid-area: 1 / 1; text-align: center; max-width: 540px; margin-inline: auto; }
-    .intro h1 { margin-inline: 0; font-size: min(11.62vw, 4.4rem); line-height: 1.012; letter-spacing: -.05em; }
+    .stage {
+        width: 100%;
+        grid-template: auto minmax(140px, 1fr) auto / 100%;
+        padding: 0;
+    }
+    .intro {
+        grid-area: 1 / 1;
+        text-align: center;
+        width: min(92%, 556px);
+        margin: clamp(70px, 9.5svh, 110px) auto 0;
+    }
+    .intro h1 {
+        margin: 0;
+        font-size: min(10.3vw, 5.32svh, 3.8rem);
+        line-height: 1.035;
+        letter-spacing: -.047em;
+    }
     .intro h1 span { margin-inline: 0; }
-    .intro p { margin: 12px auto 15px; max-width: 38ch; font-size: clamp(.97rem, 3.98vw, 1.1rem); line-height: 1.4; }
-    .scene { grid-area: 3 / 1; justify-self: center; margin: 0; width: min(93%, 394px); }
-    .face { padding: 12px 20px; }
-    .top { grid-template-columns: 1fr 29%; }
-    .top h2 { font-size: clamp(1.15rem, 5.3vw, 1.5rem); margin-top: 7px; }
+    .intro p {
+        margin: clamp(9px, 1.4svh, 15px) auto clamp(12px, 1.9svh, 22px);
+        max-width: 39ch;
+        font-size: clamp(.91rem, min(4vw, 2svh), 1.08rem);
+        line-height: 1.35;
+        font-weight: 490;
+    }
+    .intro > a { min-height: 46px; font-size: 1rem; padding-inline: 21px 18px; gap: 14px; }
+    .scene {
+        grid-area: 3 / 1;
+        justify-self: center;
+        margin: 0 0 max(14px, env(safe-area-inset-bottom));
+        width: min(84%, 386px);
+    }
+    .card { border-radius: 24px; }
+    .face { padding: 10px 17px; }
+    .top { grid-template-columns: 1fr 22%; }
+    .top img { max-height: 51px; }
+    .top h2 { font-size: clamp(1.13rem, 5vw, 1.4rem); margin-top: 4px; }
     .category { font-size: .79rem; }
-    .face p { font-size: .92rem; margin: 8px 0 11px; }
-    .facts { padding-top: 12px; font-size: .92rem; }
-    .controls { margin-top: 30px; }
-}
-@media (min-width: 541px) and (max-width: 850px) {
-    .face { padding-inline: 26px; }
+    .face p { font-size: .875rem; margin: 5px 0 7px; line-height: 1.3; text-wrap: balance; }
+    .facts { padding-top: 9px; font-size: .9rem; }
+    .controls { margin-top: 24px; }
 }
 @media (max-width: 380px) {
-    .intro p { font-size: 14.5px; }
-    .face { padding-inline: 16px; }
-    .face p { font-size: 14px; }
+    .intro p { font-size: 14px; }
+    .face { padding-inline: 14px; }
     .top h2 { font-size: clamp(16px, 5.25vw, 20px); }
-    .category { font-size: .735rem; }
+    .category { font-size: .76rem; }
     .facts { font-size: .84rem; gap: 10px; }
 }
-@media (max-width: 350px) {
-    .face { padding-inline: 14px; }
+@media (max-width: 850px) and (max-height: 705px) {
+    .intro { margin-top: 68px; }
+    .intro h1 { font-size: clamp(30px, 5.2svh, 36px); }
+    .intro p { margin-block: 8px 11px; font-size: 14px; }
+}
+/* Keep the job, illustration, price and time visible on short screens. */
+@media (max-width: 850px) and (max-height: 705px), (max-width: 850px) and (min-aspect-ratio: 56/100) and (max-height: 1000px) {
+    .face p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .facts { margin-top: 8px; }
+    .controls { margin-top: 18px; }
+}
+@media (max-width: 850px) and (max-height: 600px) {
+    .stage { grid-template-rows: auto minmax(110px, 1fr) auto; }
+    .intro { margin-top: 65px; }
+    .intro h1 { font-size: 1.875rem; }
+    .intro p { margin-block: 6px 9px; line-height: 1.25; }
+    .intro > a { min-height: 44px; }
+    .face { padding-block: 8px; }
+    .top img { max-height: 42px; }
+    .facts { padding-top: 6px; margin-top: 5px; }
+    .controls { margin-top: 14px; }
+}
+/* Short landscape viewports have the width for a compact, two-column deck. */
+@media (min-width: 560px) and (max-height: 520px) {
+    .hero { min-height: calc(100svh - var(--frame) * 2); }
+    .stage {
+        width: var(--stage);
+        grid-template: auto / 42% 36%;
+        padding: 68px 0 12px;
+    }
+    .intro, .scene { grid-area: auto; width: 100%; margin: 0; }
+    .intro { text-align: left; }
+    .intro h1 { font-size: min(5vw, 2.95rem); }
+    .intro p { font-size: clamp(13px, 1.75vw, 16px); margin: 9px 0 12px; line-height: 1.29; max-width: 27ch; }
+    .intro > a { min-height: 42px; font-size: .94rem; padding-inline: 16px; gap: 9px; }
+    .scene { width: clamp(172px, 90%, 325px); justify-self: end; }
+    .top { grid-template-columns: 1fr 22%; }
+    .top img { max-height: 44px; }
+    .top h2 { font-size: clamp(.95rem, 2.2vw, 1.25rem); margin-top: 3px; }
+    .face { padding: 9px 13px; }
+    .face p { display: none; }
+    .facts { margin-top: 6px; padding-top: 7px; font-size: .8rem; gap: 8px; }
+    .controls { margin-top: 16px; }
+}
+@media (min-width: 560px) and (max-width: 710px) and (max-height: 520px) {
+    .facts { justify-content: space-between; }
+    .facts svg { display: none; }
+    .face { padding: 8px 11px; }
+    .controls { margin-top: 13px; }
 }
 @media (scripting: none) {
     .controls { display: none; }
     .scene { margin: 0 0 48px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .intro h1 span { animation: line-in .65s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes line-in {
-        from { transform: translateY(.15em); opacity: .35; }
-        to { transform: translateY(0); opacity: 1; }
-    }
 }
 @media (prefers-reduced-motion: reduce) {
     .face, .controls button span { transition: none; }

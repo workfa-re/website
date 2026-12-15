@@ -1,139 +1,117 @@
+/* Clip the entire crossfade behind the text, including during rapid swipes in WebKit. */
 .backdrop {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    container-type: size;
+    z-index: 0;
+    overflow: hidden;
     pointer-events: none;
-    overflow: clip;
+    isolation: isolate;
 }
-.view {
+.view, .edge, .view img {
     position: absolute;
     inset: 0;
-    background: var(--sky);
-    opacity: 0;
+    width: 100%;
+    height: 100%;
 }
+.view { opacity: 0; }
 .view[data-active=true] { opacity: 1; z-index: 1; }
-.view img { position: absolute; max-width: none; height: auto; }
-.garden { --sky: #fcfaef; --ground: #dedec0; }
-.phone { --sky: #f3f5ef; --ground: #deddd3; }
-.walk { --sky: #f3f8f2; --ground: #cec7c3; }
-
+.view img { object-fit: cover; max-width: none; }
 @media (prefers-reduced-motion: no-preference) {
-    /* Keep the outgoing photo opaque until its replacement has faded in. */
-    .view { transition: opacity 0s .56s; }
-    .view[data-active=true] { transition: opacity .56s cubic-bezier(.25,.55,.3,1); }
+    /* Hold the previous photo until the incoming photo covers it. */
+    .view { transition: opacity 0s .48s; }
+    .view[data-active=true] { transition: opacity .48s ease-out; }
 }
 
-@media (min-width: 851px) {
-    /* The main subject stays between the text and cards, including on ultrawide displays. */
-    .subject img {
+@media (min-width: 851px), (min-width: 560px) and (max-height: 520px) {
+    .backdrop { container-type: size; }
+    .garden .edge img, .walk .edge img {
+        width: 140%;
+        left: auto;
+        object-position: left 12%;
+        transform: scaleX(-1);
+    }
+    .garden .subject img, .walk .subject img {
+        left: auto;
+        transform: scaleX(-1);
+        mask-image: linear-gradient(to right, transparent, black 12% 89%, transparent);
+    }
+    .garden .subject img {
+        width: min(87%, 165cqh);
+        right: max(13%, 50% - 71cqh);
+        object-position: 31% 18%;
+    }
+    .walk .edge img { object-position: left 78%; }
+    @container (aspect-ratio > 2.12) {
+        .walk .edge img { width: 239%; object-position: right 69%; transform: none; }
+    }
+    .walk .subject img {
+        width: min(96%, 177cqh);
+        right: max(4%, 50% - 83cqh);
+        object-position: 39% 90%;
+    }
+    .phone .edge img { width: 345%; left: auto; object-position: right 4%; }
+    .phone .subject img {
+        --size: min(69%, 124cqh);
         width: var(--size);
-        bottom: 0;
-        left: calc(var(--center) - var(--size) * var(--focus));
-        mask-image:
-            linear-gradient(to right, transparent, black var(--start, 20%) var(--end, 100%), transparent),
-            linear-gradient(to bottom, transparent, black var(--top, 20%));
+        height: auto;
+        top: auto;
+        left: calc(53% - .442 * var(--size));
+        mask-image: linear-gradient(to right, transparent, black 20% 81%, transparent),
+            linear-gradient(transparent, black 12%);
         mask-composite: intersect;
     }
-    .edge img {
-        inset: 0 auto auto 0;
-        width: 205cqw;
-        height: 100%;
-        object-fit: cover;
-        object-position: left 36%;
-        mask-image: linear-gradient(to right, #000a, transparent 19%);
-    }
-    .view::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--shade);
-    }
-    .garden {
-        --size: min(150cqh, 115cqw);
-        --focus: .42;
-        --center: 57.5cqw;
-        --top: 8%;
-        --shade: linear-gradient(112deg, #fcfaef96 17%, #fcfaef99 40%, transparent 52%);
-    }
-    .walk {
-        --size: min(max(95cqw, 141.5cqh), 174cqh, 115cqw);
-        --focus: .436;
-        --center: 54cqw;
-        --shade: linear-gradient(108deg, #f3f8f292 20%, #f3f8f28e 38%, transparent 50%);
-    }
-    .phone {
-        --size: min(63cqw, 107cqh);
-        --focus: .448;
-        --center: 50cqw;
-        --top: 14%;
-        --end: 75%;
-        --shade: linear-gradient(125deg, #f3f5efb8 22%, #f3f5ef9d 37%, transparent 46%);
-        background: #e7ecd9;
-    }
-    .phone .edge img {
-        left: auto;
-        right: 0;
-        width: 380cqw;
-        object-position: right top;
-        mask-image: none;
-        opacity: .78;
-    }
-    @container (width < 1100px) {
-        .garden { --center: 54cqw; }
-        .phone { --shade: linear-gradient(115deg, #f3f5efc2 24%, #f3f5efad 40%, transparent 52%); }
-    }
-    @container (aspect-ratio > 1.8) {
-        .garden {
-            --end: 83%;
-            background: linear-gradient(175deg, #fcfaef 28%, #e0dbac 69%, #bcc299);
-        }
-    }
-    @container (aspect-ratio > 2.03) {
-        .walk {
-            --end: 82%;
-            background: linear-gradient(175deg, #f3f8f2 26%, #d1e4c8 60%, #cec7c3 90%);
-        }
-    }
-    @container (width > 1800px) {
-        .garden { --shade: linear-gradient(108deg, #fcfaefa0 22%, #fcfaefa0 42%, transparent 54%); }
-        .phone { --shade: linear-gradient(121deg, #f3f5efbb 26%, #f3f5efa8 40%, transparent 49%); }
-        .walk { --shade: linear-gradient(108deg, #f3f8f29f 20%, #f3f8f29b 41%, transparent 51%); }
-    }
 }
 
-@media (max-width: 850px) {
-    /* The free space between the action and deck is the reference for each crop. */
-    .backdrop {
+@media (max-width: 559px), (max-width: 850px) and (min-height: 521px) {
+    /* Share the actual rows of the intro, free space and deck, including Safari's short viewport. */
+    .backdrop, .view {
         position: relative;
-        grid-area: 2 / 1;
-        overflow: visible;
+        display: grid;
+        grid-area: 1 / 1 / -1 / -1;
+        grid-template: subgrid / minmax(0, 1fr);
         align-self: stretch;
-        justify-self: center;
-        width: calc(100vw - 2 * var(--frame));
+        height: auto;
     }
-    .view {
-        inset: -100vh 0;
-        background: linear-gradient(to bottom, var(--sky) 100vh, var(--ground) calc(100vh + 100cqh));
+    .garden .edge img { width: 173%; object-position: 40% center; }
+    .phone .edge img { width: 480%; left: auto; object-position: right top; }
+    .walk .edge img { width: 235%; left: auto; object-position: right 100%; }
+    .subject {
+        grid-area: 2 / 1;
+        position: relative;
+        container-type: size;
     }
-    .edge { display: none; }
-    .subject img { left: 0; top: 50%; width: 100%; object-fit: cover; }
-    .garden img {
-        height: max(66.67cqw, 103cqh);
-        transform: translateY(-48%);
-        object-position: 72% center;
-        mask-image: linear-gradient(to bottom, transparent, black 16% 88%, transparent);
+    .subject img {
+        left: 50%;
+        transform: translateX(-50%);
+        mask-image: linear-gradient(transparent, black var(--begin, 13%) var(--end, 86%), transparent),
+            var(--sides, linear-gradient(black, black));
+        mask-composite: intersect;
     }
-    .phone img {
-        height: max(66.67cqw, 125cqh);
-        transform: translateY(-46%);
-        object-position: 44% center;
-        mask-image: linear-gradient(to bottom, transparent, black 16% 78%, transparent);
+    .garden .subject img {
+        width: min(100%, 199cqh);
+        height: 133cqh;
+        top: -5%;
+        object-position: 80% center;
+        --sides: linear-gradient(to right, transparent, black 22%);
     }
-    .walk img {
-        height: max(70.7cqw, 112cqh);
-        transform: translateY(-60%);
-        object-position: 35% bottom;
-        mask-image: linear-gradient(to bottom, transparent, black 25% 94%, transparent);
+    .phone .subject img {
+        width: min(100%, 193cqh);
+        height: 129cqh;
+        top: -5%;
+        object-position: 42% center;
+    }
+    .walk .subject img {
+        width: min(100%, 171cqh);
+        height: 121cqh;
+        top: -22%;
+        object-position: 35% center;
+        --begin: 23%;
+        --end: 94%;
+    }
+    @container (aspect-ratio > 1.71) {
+        .walk .subject img { --sides: linear-gradient(to right, transparent, black 15% 87%, transparent); }
+    }
+    @container (aspect-ratio > 1.93) {
+        .phone .subject img, .garden .subject img { --sides: linear-gradient(to right, transparent, black 19% 85%, transparent); }
     }
 }

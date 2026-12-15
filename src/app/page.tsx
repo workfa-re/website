@@ -25,9 +25,9 @@ export default function Home() {
             {/* Gartenfoto von Jelly Marketing, https://unsplash.com/photos/omKsrxTnrvw */}
             <div className="garden-photo">
                 <Image src="/photos/garten.jpg" alt="Ein Jugendlicher und eine ältere Frau kümmern sich gemeinsam um ein Hochbeet."
-                    fill sizes="(min-width: 1334px) 600px, (min-width: 800px) 48vw, 95vw" />
+                    fill sizes="(max-width: 850px) 154px, (min-width: 1334px) 600px, 48vw" />
             </div>
-            <div>
+            <div className="walkthrough-copy">
                 <h2 id="ablauf">So vereinbart ihr einen Job</h2>
                 <ol className="steps">
                     <li><h3>Ort prüfen</h3><p>Bei der Registrierung siehst du, ob JobBridge in deinem Ort verfügbar ist.</p></li>

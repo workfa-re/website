@@ -52,6 +52,7 @@ a svg,button svg,summary svg { flex: none; }
 .skip:focus { top:10px; }
 .wrap { width: min(1200px, 100% - var(--edge) * 2); margin-inline: auto; }
 .wordmark { color: var(--ink); width: fit-content; gap: 10px; font-size: 1.5rem; line-height: 1; font-weight: 715; letter-spacing: -.057em; }
+.wordmark.menu-home { color: #000; }
 .wordmark:hover { text-decoration: none; }
 .bridge-mark { background:var(--blue); mask: url(/brand/jobbridge-mark.png) center / contain no-repeat; width: 28px; height: 18px; }
 .text-link { width: fit-content; justify-content: center; min-height: 46px; gap: .45em; font-weight: 650; font-size: 1.125rem; line-height: 1.3; }
@@ -213,14 +214,29 @@ main > .page { padding-top: clamp(32px, 4vw, 68px); }
 @media (max-width: 850px) {
     .wordmark { font-size: 1.34rem; gap: 9px; }
     .glass-button-primary { min-height: 52px; font-size: 1.03rem; padding-inline: 23px 20px; gap: 17px; }
-    .walkthrough,.family-band { grid-template-columns: 1fr; gap: 30px; }
-    .walkthrough { padding-block: 54px 60px; width: min(100% - var(--edge) * 2, 570px); }
-    .garden-photo { min-height: 0; aspect-ratio: 1.48; }
+    .walkthrough {
+        padding-block: 48px 60px;
+        width: min(100% - var(--edge) * 2, 570px);
+        grid-template-columns: minmax(0, 1fr) min(29vw, 154px);
+        gap: 0 min(4vw, 24px);
+    }
+    .walkthrough-copy { display: contents; }
+    .walkthrough h2 { font-size: clamp(1.62rem, 7.85vw, 2.4rem); }
+    .garden-photo {
+        grid-area: 1 / 2;
+        align-self: center;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 1;
+        border-radius: clamp(18px, 5vw, 26px);
+    }
+    .garden-photo img { transform: scale(1.5); }
+    .walkthrough .steps, .walkthrough .text-link { grid-column: 1 / -1; }
     .walkthrough .steps { gap: 22px; }
     .walkthrough .steps li { padding-left: 48px; }
     .walkthrough li:before { width: 34px; height: 34px; }
     .walkthrough .text-link { margin: 16px 0 0 48px; }
-    .family-band { width: min(100% - var(--frame) * 2, 620px); padding: 34px 6%; border-radius: 26px; }
+    .family-band { grid-template-columns: 1fr; gap: 30px; width: min(100% - var(--frame) * 2, 620px); padding: 34px 6%; border-radius: 26px; }
     .family-links { gap: 0 19px; }
     .family-band img { order: 2; max-width: 365px; margin: auto; }
 }

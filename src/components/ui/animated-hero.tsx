@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import localFont from "next/font/local";
 import { HeroPhotos } from "./hero/HeroPhotos";
 import { motion } from "framer-motion";
@@ -34,7 +34,7 @@ const slots = [
     { x: "-4.5%", y: "11%", rotate: -7.5, scale: 0.907, opacity: 0.55 },
 ];
 
-function Intro() {
+const Intro = memo(function Intro() {
     return (
         <div className={styles.intro} data-hero-intro>
             <h1 id="jobbridge-heading">{HEADLINE_PRIMARY_LINE}<br/><span>{HEADLINE_SECOND_LINE}</span></h1>
@@ -42,7 +42,7 @@ function Intro() {
             <a className="glass-button glass-button-primary" href={siteConfig.appUrl}>Zur Plattform <ArrowRight size={20} strokeWidth={2} aria-hidden="true" /></a>
         </div>
     );
-}
+});
 
 function JobCards({ activeIndex, reducedMotion }: { activeIndex: number; reducedMotion: boolean }) {
     return (
