@@ -196,7 +196,8 @@ for (const path of pages) {
     const chat = text.match(/<section [^>]*id="chat"[^>]*>(.*?)<\/section>/s)?.[1];
     assert(chat, "missing chat contact");
     if (/<button [^>]*disabled/.test(chat)) {
-      assert(chat.includes("nicht verfügbar") && chat.includes("mailto:support@jobbridge.team"), "explain chat outage and offer email");
+      assert.match(chat, /id="chat-outage"[^>]*>[^<]*Chat pausiert/i, "scope the pause to chat, not the contact page");
+      assert(chat.includes('aria-describedby="chat-outage"') && chat.includes("mailto:support@jobbridge.team"), "describe the disabled button and offer email");
     }
   }
   if (path === "/plattform") {

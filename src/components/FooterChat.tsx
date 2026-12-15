@@ -216,7 +216,7 @@ export function FooterChat() {
             <section id="chat" className="chat-line" aria-label={CHAT_LABEL}>
                 <div>
                     <h2>Support-Chat</h2>
-                    <p id="chat-outage">Der Chat ist derzeit nicht verfügbar. Schreib uns an <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</p>
+                    <p id="chat-outage">Der Chat pausiert. Schreib uns an <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</p>
                 </div>
                 <button type="button" className="glass-button" aria-describedby="chat-outage" disabled>
                     <MessageCircle size={18} aria-hidden="true" /> Chat öffnen
