@@ -36,7 +36,7 @@ export function PortfolioNote() {
     return (
         <aside className={styles.work} ref={card} aria-label="Weitere Projekte">
             <div>
-                <p>Neben JobBridge arbeite ich an Softwareprojekten und nehme weltweit Aufträge an.</p>
+                <p>Mit rezan works entwickle ich Websites, Apps und KI-Anwendungen. Ich nehme weltweit Aufträge an.</p>
                 <a href="https://work.rezan.me/" rel="me">work.rezan.me</a>
             </div>
             <video ref={film} src="/team/rezan/services-web.mp4" poster="/team/rezan/services-web-poster.webp"
