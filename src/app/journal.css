@@ -106,7 +106,7 @@
 .story-card :is(h3,h2) a::after { content:""; position:absolute; inset:0; z-index:1; border-radius:16px; }
 .story-card :is(h3,h2) a:focus-visible { outline:0; }
 .story-card :is(h3,h2) a:focus-visible::after { outline:3px solid var(--blue); outline-offset:6px; }
-.story-feature h2 { font-size:clamp(1.95rem,3.15vw,2.82rem); letter-spacing:-.043em; line-height:1.095; max-width:27ch; }
+.story-feature h2 { font-size:clamp(1.95rem,3.15vw,2.82rem); letter-spacing:-.043em; line-height:1.095; max-width:27ch; text-wrap:balance; }
 .story-feature .credit { margin:22px 0 12px; font-size:1rem; }
 .story-feature p { color:#40546c; font-size:clamp(1.08rem,1.47vw,1.26rem); line-height:1.55; margin-top:15px; max-width:62ch; }
 @media (hover:hover) {

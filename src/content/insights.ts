@@ -85,6 +85,66 @@ export const insightsPage = {
 export const ownInsights: OwnInsight[] = [
     {
         kind: "own",
+        slug: "jobbridge-start-15-januar-2027",
+        shortCode: "start2027",
+        title: "Rezan Yalcin bestätigt JobBridge-Start am 15. Januar 2027",
+        excerpt:
+            "In knapp vier Wochen startet die digitale Taschengeldbörse aus Rheinbach. Jugendliche können dort nach bezahlten Aufgaben in ihrer Nähe suchen.",
+        description:
+            "Rezan Yalcin bestätigt den Start von JobBridge am 15. Januar 2027. Die Taschengeldbörse aus Rheinbach richtet sich an 14- bis 20-Jährige.",
+        category: "Pressemitteilung",
+        publishedAt: "2026-12-19T11:02:47+01:00",
+        updatedAt: "2026-12-19T11:02:47+01:00",
+        readingTime: "1 Min.",
+        authorSlug: "rezan",
+        tags: ["JobBridge", "Rezan Yalcin", "Rheinbach", "Taschengeldjobs"],
+        heroLine:
+            "Die digitale Taschengeldbörse aus Rheinbach geht in knapp vier Wochen an den Start. Über JobBridge können 14- bis 20-Jährige bezahlte Aufgaben in ihrer Nachbarschaft finden.",
+        image: {
+            src: "/team/rezan-yalcin-portrait.jpeg",
+            alt: "Rezan Yalcin, Gründer von JobBridge.",
+            position: "center 35%",
+        },
+        leadStory: true,
+        newsEligible: true,
+        body: [
+            {
+                type: "paragraph",
+                text:
+                    "Rheinbach, 19. Dezember 2026 – Gründer Rezan Yalcin hat den offiziellen Start von JobBridge für Freitag, den 15. Januar 2027, bestätigt. Ab diesem Tag können Privatpersonen, Vereine und Unternehmen über die Plattform Jobs in ihrer Umgebung anbieten.",
+            },
+            {
+                type: "paragraph",
+                text:
+                    "Die Idee entstand, als Yalcin selbst einen Taschengeldjob in Rheinbach suchte. Er wollte auf einen Blick sehen, wer in seiner Nähe Hilfe braucht, wie viel Zeit die Aufgabe kostet und was er damit verdienen kann. Daraus entwickelte er JobBridge.",
+            },
+            {
+                type: "heading",
+                text: "Was vor der ersten Bewerbung wichtig ist",
+            },
+            {
+                type: "paragraph",
+                text:
+                    "Wer zum Beispiel nach der Schule mit einem Hund spazieren gehen möchte, kann sich mit einer kurzen Nachricht bewerben. Jugendliche von 14 bis 17 Jahren brauchen vor ihrer ersten Bewerbung die Zustimmung eines Elternteils.",
+            },
+            {
+                type: "paragraph",
+                text:
+                    "Einen Job anbieten kann, wer mindestens 18 Jahre alt ist. Im Angebot stehen die Aufgabe, der Zeitaufwand und die Bezahlung. Die genaue Uhrzeit und den Treffpunkt vereinbaren beide Seiten im Chat.",
+            },
+            {
+                type: "heading",
+                text: "Über JobBridge",
+            },
+            {
+                type: "paragraph",
+                text:
+                    "Mit seiner digitalen Taschengeldbörse gewann Rezan Yalcin 2026 den Landeswettbewerb von Jugend forscht in Nordrhein-Westfalen. Im Bundesfinale erhielt er für JobBridge den vierten Preis im Fachgebiet Arbeitswelt.",
+            },
+        ],
+    },
+    {
+        kind: "own",
         slug: "warum-jobbridge-entstanden-ist",
         shortCode: "idee",
         title: "Warum JobBridge entstanden ist",
